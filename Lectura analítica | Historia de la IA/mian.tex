@@ -1,0 +1,1006 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=2.25cm,top=3.0cm,right=2.25cm,bottom=2.0cm, headsep=1.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noquoting]{babel}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}} % Centrar
+
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\newcommand{\iconbulb}{%
+\begin{tikzpicture}[scale=0.22]
+\draw[thick,fill=yellow!80!orange] (0,0.1) circle (0.5);
+\draw[thick,fill=gray!40] (-0.18,-0.55) rectangle (0.18,-0.75);
+\foreach \a in {20,70,110,160,200,250,290,340}{\draw[thick,gray!60] (\a:0.58) -- (\a:0.8);}
+\end{tikzpicture}}
+
+\newcommand{\iconpawn}{%
+\begin{tikzpicture}[scale=0.22]
+\draw[thick,fill=black!80] (0,0.35) circle (0.35);
+\draw[thick,fill=black!80] (-0.5,-0.65) -- (0.5,-0.65) -- (0.25,-0.1) -- (-0.25,-0.1) -- cycle;
+\end{tikzpicture}}
+
+\newcommand{\iconeye}{%
+\begin{tikzpicture}[scale=0.22]
+\draw[thick,fill=white] (-0.65,0) .. controls (-0.3,0.45) and (0.3,0.45) .. (0.65,0)
+                         .. controls (0.3,-0.45) and (-0.3,-0.45) .. (-0.65,0);
+\draw[thick,fill=blue!70] (0,0) circle (0.22);
+\end{tikzpicture}}
+
+\newcommand{\iconnet}{%
+\begin{tikzpicture}[scale=0.22]
+\draw[thick] (-0.5,-0.4) -- (0.5,-0.4) -- (0,0.55) -- cycle;
+\draw[thick] (-0.5,-0.4) -- (0,0.55);
+\filldraw[fill=orange] (-0.5,-0.4) circle (0.13);
+\filldraw[fill=orange] (0.5,-0.4) circle (0.13);
+\filldraw[fill=orange] (0,0.55) circle (0.13);
+\end{tikzpicture}}
+
+\definecolor{eraFund}{RGB}{150,150,150}
+\definecolor{eraSimb}{RGB}{200,30,30}
+\definecolor{eraInv}{RGB}{210,210,210}
+\definecolor{eraExp}{RGB}{235,140,20}
+\definecolor{eraStat}{RGB}{40,110,200}
+\definecolor{eraDL}{RGB}{25,50,140}
+\definecolor{eraTrans}{RGB}{40,200,220}
+
+\usepackage{float}
+
+\usepackage{placeins}
+\usepackage[font=small,labelfont=bf,margin=1cm]{caption}
+\graphicspath{{ReporteTSU/}{ReporteTSU/figs/}{figs/}{img/}}
+
+\usepackage[bookmarks=true,breaklinks=true,bookmarksopen=false,colorlinks=true,linkcolor=blue]{hyperref}
+\hypersetup{
+  citecolor=black,
+  urlcolor=blue,
+  pdftitle={Evolución histórica de la Inteligencia Artificial - Investigación ampliada},
+  pdfauthor={Israel Eliseo Cisneros Salas}
+}
+\usepackage[hyphenbreaks]{breakurl}
+\usepackage{pdfpages} 
+\setstretch{1.3}
+
+\usepackage{soul}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\newcommand{\NombreAlumno}{Israel Eliseo Cisneros Salas}
+\soulregister{\NombreAlumno}{1}
+
+\newcommand{\nasesorinstitucional}{Dr. Said Polanco Martagón}
+
+\newcommand{\TituloReporte}{Evolución histórica de la Inteligencia Artificial}
+
+
+
+\newcommand{\fechaPortada}{\today}
+
+
+\newcommand{\reportfig}[5]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1\textwidth,height=#2\textheight,keepaspectratio]{#3}
+    \caption{#4}
+    \label{#5}
+  \end{figure}
+}
+
+\setlength{\headheight}{50pt}
+\fancyhead{} % Clear all header fields
+\fancyhead[C]{%
+    \begin{tabular}{@{} m{0.2\textwidth} m{0.5\textwidth} m{0.2\textwidth} @{}}
+        % Left image
+        \includegraphics[height=1.20cm]{CGUTP2_2019.jpg}
+        &
+        % Center text (multiline, centered)
+        \centering
+        % \scriptsize{\NombreProyectoheader}
+        &
+        % Right image
+        \includegraphics[height=1.5cm]{LogoUPV_2023.png}
+    \end{tabular}
+}
+\fancyfoot{}
+\fancyfoot[C]{\thepage}
+
+\addto\captionsspanish{
+  \renewcommand{\contentsname}%
+    {Contenido temático}%
+  \renewcommand{\refname}%
+    {Bibliografía}%
+}
+
+
+\begin{document}
+
+% PAGINA 1 - PORTADA
+\setcounter{page}{0}
+\pagenumbering{roman}
+\thispagestyle{empty}
+
+\begin{titlepage}
+
+\vspace*{-2cm}
+\begin{center}
+\begin{tabular}{cp{6cm}c}
+\includegraphics[height=2.25cm]{CGUTP2_2019.jpg} &
+& \includegraphics[height=2.25cm]{LogoUPV_2023.png}   \\
+\end{tabular} \\[0.5cm]
+
+{\Large \textbf{UNIVERSIDAD POLITÉCNICA DE VICTORIA}}\\[1.0cm]
+
+{\Large \textbf{Reporte de investigación}}\\[0.6cm]
+
+{\huge \textbf{\TituloReporte}}\\[0.5cm]
+
+{\Large \SubtituloReporte}\\[1.0cm]
+
+\begin{tabular}{rl}
+\textbf{Alumno:} & \MakeUppercase{\NombreAlumno}\\
+\textbf{Docente:} & \MakeUppercase{\nasesorinstitucional}\\
+
+\end{tabular}
+
+\end{center}
+
+\vfill
+\begin{center}
+    Ciudad Victoria, Tamaulipas \, --- \, \fechaPortada
+\end{center}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+\clearpage
+\section{Introducción}
+
+La historia de la inteligencia artificial (IA) no puede entenderse como una sucesión lineal de inventos cada vez más potentes. Es, más bien, una historia de cambios de paradigma en la manera de representar un problema, de definir la inteligencia y de disponer de recursos para experimentar con máquinas. Los documentos proporcionados muestran esta evolución desde varias perspectivas: histórica, filosófica, computacional y social. En conjunto, permiten observar un desplazamiento gradual desde sistemas en los que el conocimiento debía ser expresado explícitamente por el programador hacia sistemas capaces de extraer regularidades a partir de grandes cantidades de datos.
+
+Una de las ideas recurrentes en los textos es que las posibilidades actuales de la IA dependen de una combinación de teoría, algoritmos, datos y capacidad de cómputo. Buchanan señala que las primeras demostraciones de IA estuvieron condicionadas por la memoria, la velocidad de los procesadores, los sistemas operativos y los lenguajes disponibles; al mismo tiempo, destaca que los lenguajes de manipulación simbólica como LISP, IPL y POP ampliaron las posibilidades de experimentación durante las décadas de 1950 y 1960. \cite{buchanan2005} Esta observación es fundamental para interpretar la historia de la disciplina: una idea puede ser matemáticamente concebible y, sin embargo, permanecer fuera del alcance práctico durante décadas.
+
+El punto de inflexión conceptual asociado con Alan Turing es especialmente importante. En 1950, Turing sustituyó la pregunta filosófica ``¿pueden pensar las máquinas?'' por un problema operacional relacionado con el denominado juego de imitación. El test que posteriormente se conocería como test de Turing convirtió una cuestión metafísica difícil de definir en un desafío experimental sobre el comportamiento observable de una máquina. \cite{turing1950,grosz2012,milkowski2022} La información recabada mediante la investigación documental proporciona un panorama que también muestran que la interpretación del test sigue siendo objeto de debate: no necesariamente debe considerarse una definición operacional de inteligencia, sino también un experimento conceptual destinado a modificar nuestra forma de pensar sobre la inteligencia mecánica.  \cite{milkowski2022,abramson2011}
+
+En 1956, el Dartmouth Summer Research Project on Artificial Intelligence dio nombre formal al campo. La propuesta de John McCarthy y sus colaboradores planteaba que los aspectos de la inteligencia podían describirse con suficiente precisión como para ser simulados por una máquina. La propia institución Dartmouth identifica ese taller como el momento fundacional del campo académico de la IA. \cite{dartmouth2026}
+
+A partir de ahí, la disciplina vivió períodos de entusiasmo y decepción. Los primeros programas demostraron resolución de problemas, manipulación simbólica, juegos, lenguaje y razonamiento. Sin embargo, las expectativas de alcanzar inteligencia general rápidamente no se cumplieron. El informe de Lighthill de 1973 y la reducción de financiación marcaron el comienzo de uno de los inviernos de la IA. \cite{haenlein2019} Más tarde, los sistemas expertos demostraron el valor práctico del conocimiento codificado, pero también hicieron visible la dificultad de construir manualmente una representación completa del mundo.
+
+La segunda gran transformación ocurrió con el aprendizaje automático. En lugar de describir todas las reglas, se empezó a delegar parte de la construcción del comportamiento al algoritmo de aprendizaje. Los modelos estadísticos, las máquinas de vectores de soporte, las redes neuronales y otros métodos permitieron aprovechar conjuntos de datos crecientes. La disponibilidad de Internet, sensores, almacenamiento barato y grandes infraestructuras de cómputo creó el escenario conocido como Big Data.
+
+La década de 2010 consolidó el Deep Learning. AlexNet mostró de forma contundente que una red convolucional profunda, entrenada sobre 1.3 millones de imágenes y acelerada mediante GPU, podía superar ampliamente resultados anteriores en clasificación de imágenes. \cite{krizhevsky2012} Después llegaron avances como AlphaGo, modelos generativos, representación distribuida y, en 2017, la arquitectura Transformer, cuyo mecanismo de autoatención hizo posible un procesamiento altamente paralelizable de secuencias. \cite{silver2016,vaswani2017,zhang2023}
+
+Finalmente, la IA generativa llevó la idea de aprender representaciones desde datos hacia sistemas capaces de producir texto, imágenes, audio, código y otras modalidades. Los modelos generativos, los GAN, los autoencoders variacionales y los Transformers constituyen etapas de este proceso. \cite{zhang2023} La capacidad actual, sin embargo, tiene un costo: el entrenamiento de modelos grandes requiere cantidades extraordinarias de memoria, operaciones y energía. \cite{zhang2023}
+
+Este reporte sostiene que la evolución histórica de la IA puede interpretarse como una transición desde la \textit{programación explícita de conocimiento} hacia la \textit{optimización de representaciones aprendidas}, acompañada por una expansión radical de la escala computacional. La transición no significa que las reglas hayan desaparecido; significa que el lugar donde reside la mayor parte de la ``inteligencia'' del sistema cambió: de programas y bases de conocimiento cuidadosamente escritos por humanos hacia parámetros ajustados mediante datos y optimización.
+
+\section{Metodología de lectura e investigación}
+El trabajo se desarrolló en tres capas. La primera fue la lectura analítica de los documentos adjuntos. Se priorizaron los textos históricos sobre IA, los artículos centrados en Turing y el trabajo de revisión sobre Transformers. La segunda consistió en contrastar y ampliar determinados hitos mediante fuentes web institucionales y publicaciones técnicas primarias. La tercera fue la síntesis cronológica, relacionando cuatro elementos: \textbf{hito conceptual}, \textbf{algoritmo o paradigma}, \textbf{hardware/datos} y \textbf{lenguaje o ecosistema de programación}.
+
+Los documentos proporcionados presentan una coincidencia importante: la historia de la IA está estrechamente ligada a la evolución de la computación. Buchanan describe cómo las primeras aplicaciones estuvieron limitadas por memoria, procesador y lenguajes, mientras que el desarrollo de LISP y otros lenguajes simbólicos amplió el espacio de experimentación. \cite{buchanan2005} Haenlein y Kaplan, por su parte, resumen el desarrollo mediante una metáfora de estaciones: nacimiento, auge, invierno y recuperación. \cite{haenlein2019}
+
+La revisión de Zhang et al. conecta explícitamente la línea que va desde Turing hasta los Transformers. El artículo describe los modelos ocultos de Markov, las redes recurrentes, LSTM, VAEs, GAN y finalmente Transformers como parte de una trayectoria de modelos generativos cada vez más capaces. \cite{zhang2023} El artículo también destaca que la disponibilidad de grandes conjuntos de datos y el progreso de GPU y TPU hicieron viable entrenar Transformers de gran tamaño. \cite{zhang2023}
+
+El análisis crítico se apoya además en dos documentos filosóficos. Miłkowski interpreta el test de Turing como una forma de ``ingeniería conceptual'', más cercana a un experimento mental que a una definición exhaustiva de inteligencia. \cite{milkowski2022} Abramson estudia la relación entre Turing y Descartes y sostiene que la lectura histórica del test requiere prestar atención a sus propósitos epistemológicos. \cite{abramson2011} Finalmente, Natale y Henrickson permiten incorporar una dimensión contemporánea: la percepción humana de creatividad en sistemas artificiales no depende solamente de la estructura interna del sistema, sino también del contexto en que sus resultados son presentados. \cite{natale2024}
+
+\section{De la computabilidad a la posibilidad de una inteligencia mecánica}
+
+\subsection{Antes de hablar de inteligencia artificial}
+
+La idea de una máquina inteligente es mucho más antigua que la computadora. Buchanan comienza señalando que la imaginación sobre seres artificiales aparece en la filosofía y en la literatura. La literatura de ciencia ficción, por ejemplo, permite imaginar objetos mecánicos que hablan, razonan o actúan sin ser humanos. Esto puede parecer un detalle cultural, pero tiene valor porque ayuda a formular la pregunta básica: ¿qué parte de lo que hacemos puede realizarse mediante mecanismos?
+
+El artículo menciona a Descartes, Leibniz, Pascal y autores de ficción como L. Frank Baum y Asimov. Lo interesante es que no todos ellos buscaban construir una máquina inteligente. En algunos casos se trataba de una metáfora para hablar sobre el ser humano; en otros, de mecanizar operaciones concretas, como la aritmética. Aún así, la historia va acumulando una intuición importante: algunas actividades que parecían exclusivamente humanas pueden describirse mediante reglas o procedimientos. \cite{buchanan2005}
+
+Un ejemplo llamativo es el antiguo ``Turco mecánico'', una máquina de ajedrez que sorprendió a su público y que, en realidad, ocultaba una persona en su interior. Buchanan utiliza este episodio para mostrar algo que seguirá apareciendo en la historia de la IA: la diferencia entre parecer inteligente y producir un mecanismo que realmente realice el trabajo. El ajedrez se vuelve más tarde un dominio muy útil para investigar inferencia, representación y búsqueda. \cite{buchanan2005}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{img/turk.png}
+\caption{El Turco mecánico, utilizado históricamente como ejemplo de una máquina que aparentaba jugar ajedrez de forma autónoma. Imagen reproducida del artículo de Buchanan (2005).}
+\label{fig:turk}
+\end{figure}
+
+Desde diversas perspectivas, esta parte ayuda a no contar la historia de la IA como si hubiera empezado de golpe en 1956. El nacimiento formal del campo sí ocurre allí, pero la pregunta sobre si una máquina puede realizar actividades asociadas con el razonamiento ya estaba presente. Lo que cambia durante el siglo XX es que aparecen herramientas para convertir esa pregunta en experimentos.
+
+\subsection{Turing y la computación como marco}
+
+El artículo de Turing de 1950 es un punto de referencia porque convierte una pregunta filosófica, ``¿pueden pensar las máquinas?'', en un problema que puede discutirse de una forma más operativa. En lugar de intentar dar una definición definitiva de pensamiento, Turing propone el juego de imitación, conocido después como Test de Turing. La idea central es comparar el comportamiento de una persona y una máquina dentro de una interacción y preguntar si el observador puede distinguirlas. \cite{turing1950}
+
+El valor histórico de esta propuesta está en que desplaza la discusión. No necesita resolver la naturaleza de la mente humana para poder hacer una pregunta experimental sobre comportamiento. En el artículo de Zhang et al. aparece además una lectura interesante: las máquinas de Turing y la computabilidad proporcionan un marco teórico para entender los procesos algorítmicos, mientras que los desarrollos posteriores muestran que Turing también estaba interesado en máquinas capaces de aprender. En el texto se mencionan las máquinas B no organizadas como un antecedente conceptual de las redes neuronales. \cite{zhang2023}
+
+Esto también permite entender por qué la historia de la IA no se reduce a máquinas que ejecutan reglas. Desde el principio existen dos ideas que luego se van a combinar: la manipulación de símbolos y la capacidad de modificar el comportamiento mediante aprendizaje. En las primeras décadas la primera ruta tuvo más visibilidad, pero la segunda nunca desapareció por completo.
+
+\section{Dartmouth y la construcción de la IA simbólica}
+
+\subsection{1956 como punto de partida formal}
+
+Haenlein y Kaplan sitúan el nacimiento formal de la IA en el proyecto de verano de Dartmouth de 1956. El encuentro reunió investigadores de diferentes áreas y dio nombre al campo. La hipótesis de fondo era ambiciosa: si aspectos del aprendizaje y de la inteligencia podían describirse con suficiente precisión, entonces también podían ser simulados por máquinas. \cite{haenlein2019}
+
+Buchanan muestra que este nuevo campo no nació aislado. La IA absorbió ideas de cibernética, biología, psicología, teoría de la información, teoría de juegos, estadística, lógica y lingüística. Esta mezcla explica por qué desde el principio existieron distintas formas de entender la inteligencia. Algunos investigadores se enfocaron en el razonamiento simbólico, otros en aprendizaje, otros en percepción y otros en representación del conocimiento. \cite{buchanan2005}
+
+Durante esta etapa predominó la IA simbólica. En términos sencillos, se intentaba representar una situación mediante símbolos y reglas y después construir un programa capaz de manipular esas representaciones. Un programa podía almacenar hechos, aplicar una regla de inferencia y producir una conclusión. Para una persona esto puede sonar limitado, pero era una idea bastante poderosa para problemas bien estructurados.
+
+\subsection{LISP, IPL, POP y Prolog}
+
+La historia de los lenguajes es importante porque los problemas de IA exigían estructuras que no eran tan cómodas en los lenguajes tradicionales. Buchanan señala el papel de LISP, IPL y POP en las primeras décadas. LISP, creado por John McCarthy, resultó especialmente adecuado para manipular listas, expresiones recursivas y programas tratados como datos. Esto encajaba bien con la investigación simbólica. \cite{buchanan2005}
+
+Prolog apareció posteriormente como un lenguaje de programación lógica y tuvo especial relevancia en tareas de representación de conocimiento, razonamiento y sistemas expertos. La diferencia de estilo es interesante: un lenguaje como LISP facilitaba ciertas operaciones sobre estructuras simbólicas, mientras que Prolog permitía expresar relaciones y reglas lógicas de una forma muy cercana al problema que se quería representar.
+
+Esta relación entre lenguaje y paradigma se puede resumir de manera sencilla. Cuando la IA quiere trabajar con símbolos y reglas, resulta útil que el lenguaje facilite símbolos y estructuras dinámicas. Cuando el problema se orienta hacia el alto rendimiento numérico y el procesamiento de matrices, se vuelven más importantes otros lenguajes y herramientas. En las etapas recientes Python funciona muchas veces como una capa que conecta bibliotecas de alto rendimiento, modelos, datos y experimentos.
+
+\subsection{Los primeros programas: aprender, demostrar y conversar}
+
+Buchanan recuerda varios programas que resultaron impresionantes para su época. Arthur Samuel desarrolló un programa de damas que aprendía de la experiencia y mejoraba su juego; eso es importante porque introduce una idea que después será central en Machine Learning. Newell, Shaw y Simon trabajaron con LT, un programa capaz de producir demostraciones de teoremas lógicos. ELIZA, desarrollada por Joseph Weizenbaum entre 1964 y 1966, simulaba conversaciones humanas. El General Problem Solver intentaba resolver ciertos problemas estructurados. \cite{buchanan2005,haenlein2019}
+
+Lo que tenían en común era que trabajaban en dominios definidos. Una computadora podía desempeñarse bien cuando el problema podía formalizarse y el espacio de posibilidades podía controlarse. El limite aparecía cuando el entorno se volvía ambiguo, cambiante o dependía de conocimiento cotidiano que no estaba representado explícitamente.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{img/dendral.png}
+\caption{Fotografía del equipo original de DENDRAL años después de su trabajo inicial. Reproducida del artículo de Buchanan (2005).}
+\label{fig:dendral}
+\end{figure}
+
+DENDRAL es especialmente útil para entender la evolución de la representación del conocimiento. Buchanan lo describe como un punto de cambio hacia sistemas basados en conocimiento. El programa trabajaba en un dominio específico y utilizaba conocimiento especializado para apoyar la inferencia química. Más tarde, MYCIN y otros sistemas expertos demostraron que una cantidad relativamente pequeña de conocimiento bien organizado podía ser suficiente para producir asistencia de nivel experto en un dominio concreto. \cite{buchanan2005}
+
+\section{Sistemas expertos y el problema de representar el mundo}
+
+Los sistemas expertos hicieron visible una de las fortalezas de la IA simbólica. Si un especialista puede explicar cómo decide en un dominio, es posible intentar convertir parte de esa experiencia en reglas. El programa puede entonces utilizar una base de conocimiento y un motor de inferencia para producir recomendaciones o diagnósticos.
+
+El problema es que el conocimiento humano no siempre se presenta como una lista limpia de reglas. Una persona puede reconocer una situación rápidamente, usar contexto, descartar posibilidades de manera intuitiva y combinar datos incompletos. Representar todos esos matices puede resultar mucho más difícil que programar una regla del tipo ``si ocurre A y B, entonces considerar C''.
+
+Buchanan señala que muchos sistemas expertos eran limitados en alcance, en parte por el esfuerzo necesario para acumular el conocimiento requerido. Esta observación parece sencilla, pero tiene una consecuencia fuerte. Una computadora puede tener gran capacidad de cálculo y aun así ser mala en una tarea si no tiene la representación adecuada de lo que necesita saber. El cuello de botella no es necesariamente el procesador; puede ser el trabajo humano de construir y mantener la base de conocimiento. \cite{buchanan2005}
+
+Esta limitación es una de las razones por las que la transición a métodos estadísticos resultó atractiva. En lugar de escribir todas las relaciones de antemano, se puede intentar aprenderlas a partir de ejemplos. El problema no desaparece, simplemente cambia de lugar. Ahora aparece la dificultad de conseguir datos adecuados, elegir un modelo y entrenarlo de manera estable.
+
+\section{Los inviernos de la IA y lo que enseñaron}
+
+Haenlein y Kaplan describen la trayectoria de la IA mediante la metáfora de las estaciones. Después del entusiasmo de los primeros años llegó una etapa en la que las promesas no se cumplieron al ritmo esperado. En 1973, James Lighthill criticó el exceso de optimismo y el gobierno británico redujo el apoyo. El gobierno de Estados Unidos siguió una dirección parecida. Esa etapa se identifica como un invierno de la IA. \cite{haenlein2019}
+
+El punto importante no es solamente que hubo menos dinero. El invierno representa una discrepancia entre lo que se esperaba de la tecnología y lo que realmente podía hacer. Las computadoras de la época tenían memoria y capacidad de procesamiento limitadas. Buchanan también recuerda que los primeros programas estaban condicionados por el tamaño y velocidad de la memoria, por el rendimiento de los procesadores y por la incomodidad de las herramientas de software. \cite{buchanan2005}
+
+En los años ochenta hubo un regreso de la inversión, especialmente alrededor de los sistemas expertos, pero la historia volvió a mostrar que resolver problemas muy específicos no era lo mismo que construir una inteligencia general. Los sistemas podían ser útiles y a la vez no generalizar bien fuera de su dominio.
+
+
+\section{Del conocimiento explícito al aprendizaje automático}
+
+\subsection{Cambiar la pregunta}
+
+La transición hacia Machine Learning puede entenderse como un cambio de pregunta. La IA simbólica preguntaba con frecuencia ``¿qué reglas necesito escribir para resolver este problema?''. El aprendizaje automático plantea otra cuestión: ``¿qué regularidades puede aprender un modelo a partir de ejemplos?''.
+
+Esta diferencia parece pequeña, pero cambia el trabajo del desarrollador. Ya no es necesario especificar todas las relaciones a mano. En cambio, hay que definir un procedimiento de entrenamiento, seleccionar datos, medir el error y ajustar parámetros. El conocimiento no desaparece; en cierto sentido se convierte en una distribución estadística dentro del modelo.
+
+Haenlein y Kaplan destacan que las raíces de los métodos estadísticos para IA aparecen incluso antes de la etapa moderna. Mencionan a Donald Hebb y la investigación sobre aprendizaje y redes neuronales y señalan cómo el trabajo de Minsky y Papert en 1969 puso de relieve limitaciones importantes, relacionadas también con la capacidad de cómputo de la época. \cite{haenlein2019}
+
+\subsection{Redes neuronales y la barrera práctica}
+
+Las redes neuronales no son una invención reciente. Lo que cambió fue la posibilidad práctica de entrenar modelos más grandes y con más datos. Una red neuronal se puede imaginar como una función compuesta por muchas transformaciones. Cada conexión tiene un peso y el entrenamiento busca ajustar esos pesos para reducir el error de las predicciones.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=0.95cm, >=Latex,
+node/.style={circle,draw,minimum size=7mm},
+lab/.style={font=\small}]
+\node[node] (i1) at (0,1) {};
+\node[node] (i2) at (0,2) {};
+\node[node] (i3) at (0,3) {};
+\node[node] (i4) at (0,4) {};
+\node[node] (ha) at (1.7,0.5) {};
+\node[node] (hb) at (1.7,1.5) {};
+\node[node] (hc) at (1.7,2.5) {};
+\node[node] (hd) at (1.7,3.5) {};
+\node[node] (he) at (1.7,4.5) {};
+\node[node] (oa) at (3.4,1.2) {};
+\node[node] (ob) at (3.4,2.2) {};
+\node[node] (oc) at (3.4,3.2) {};
+\node[node] (od) at (3.4,4.2) {};
+\foreach \i in {i1,i2,i3,i4} {\foreach \h in {ha,hb,hc,hd,he} \draw[thin] (\i) -- (\h);}
+\foreach \h in {ha,hb,hc,hd,he} {\foreach \o in {oa,ob,oc,od} \draw[thin] (\h) -- (\o);}
+\node[lab] at (0,0.1) {Entrada};
+\node[lab] at (1.7,0.1) {Capas ocultas};
+\node[lab] at (3.4,0.1) {Salida};
+\end{tikzpicture}
+\caption{Esquema didáctico de una red neuronal. Los parámetros se ajustan durante el entrenamiento en lugar de escribirse uno por uno como reglas.}
+\label{fig:red}
+\end{figure}
+
+La dificultad histórica era de escala. Para entrenar una red suficientemente grande se necesitaban operaciones numéricas repetidas muchas veces. Si el procesador era lento, el tiempo de entrenamiento crecía demasiado. Si había pocos datos, el modelo tenía poco de donde aprender. Si las herramientas eran incómodas, experimentar era más costoso.
+
+Buchanan resume de forma muy directa el problema de las primeras décadas: los programas estaban limitados por memoria, procesadores, sistemas operativos y lenguajes. Ese comentario parece hablar de software antiguo, pero en realidad anticipa una idea central de Deep Learning: las ideas matemáticas pueden existir antes de que una infraestructura suficientemente buena permita usarlas a gran escala. \cite{buchanan2005}
+
+\section{Big Data: cuando el problema también es tener suficientes ejemplos}
+
+El paso hacia Big Data modifica nuevamente la situación. Haenlein y Kaplan señalan que la IA entra con mucha más fuerza en el entorno empresarial y en la conversación pública debido a la combinación de una gran disponibilidad de datos y mejoras en la capacidad de cómputo. \cite{haenlein2019}
+
+Para Machine Learning los datos cumplen un papel parecido al del combustible en una máquina, aunque la comparación es imperfecta. Un modelo no puede aprender patrones que no están representados en los ejemplos que recibe. Tener una gran colección de datos permite entrenar modelos con más variación y explorar tareas que antes resultaban difíciles de cubrir.
+
+Esto no significa que más datos siempre sean mejores. Los datos pueden contener errores, sesgos o ejemplos que no representan bien el entorno real. El artículo de Haenlein y Kaplan discute precisamente problemas de datos, decisiones y responsabilidad en aplicaciones de IA. En otras palabras, pasar de reglas a datos no elimina el problema humano; lo cambia. Ahora hay que decidir qué se recoge, cómo se etiqueta y cómo se utiliza.
+
+\section{Deep Learning: cuando el hardware volvió viable una idea antigua}
+
+\subsection{La convergencia de arquitectura, datos y GPU}
+
+Zhang et al. señalan que la viabilidad de los Transformers y de los grandes modelos actuales depende de la combinación de arquitecturas innovadoras, grandes conjuntos de datos y recursos computacionales importantes. La misma lógica puede utilizarse para comprender el auge de Deep Learning. \cite{zhang2023}
+
+El ejemplo más representativo es AlexNet. En 2012, Krizhevsky, Sutskever y Hinton presentaron una red convolucional profunda entrenada sobre ImageNet. El trabajo utilizó GPU para acelerar el entrenamiento y obtuvo un resultado que hizo visible la capacidad práctica de las redes profundas para clasificación de imágenes. \cite{krizhevsky2012}
+
+La importancia de AlexNet no consiste en que aparecieran de repente todas las ideas de Deep Learning. Las redes neuronales y métodos de aprendizaje anteriores ya existían. Lo que cambia es que varios elementos se encuentran en el mismo momento: una arquitectura adecuada, una cantidad importante de datos y hardware capaz de ejecutar muchas operaciones en paralelo.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.4cm and 2.5cm, 
+    >=Latex,
+    box/.style={draw, rounded corners, align=center, minimum width=3.4cm, minimum height=1.0cm},
+    arrow/.style={->, very thick}
+]
+
+\node[box] (alg) {Algoritmos\\y arquitecturas};
+\node[box, below=of alg] (data) {Datos\\a gran escala};
+\node[box, below=of data] (hw) {GPU y\\aceleradores};
+\node[box, below=of hw] (sw) {Software\\y frameworks};
+
+\path (data.south east) -- (hw.north east) coordinate[midway] (mid);
+
+\node[box, right=2cm of mid, minimum height=1.4cm] (result) {Modelos\\entrenables a gran escala};
+
+\draw[arrow] (alg.east) to[out=0, in=180] (result.west);
+\draw[arrow] (data.east) to[out=0, in=180] (result.west);
+\draw[arrow] (hw.east) to[out=0, in=180] (result.west);
+\draw[arrow] (sw.east) to[out=0, in=180] (result.west);
+
+\end{tikzpicture}
+\caption{La convergencia que ayuda a explicar por qué modelos conocidos desde décadas anteriores se vuelven prácticos a gran escala. Esquema conceptual propio.}
+\label{fig:convergencia}
+\end{figure}
+
+Esta es una de las partes donde la tesis del trabajo se vuelve más clara. La capacidad computacional no creó por sí sola la teoría de las redes neuronales. Lo que hizo fue convertir en viable una clase de experimentos que antes costaban demasiado. Dicho de otra manera, el hardware actual funciona como una condición de posibilidad.
+
+\subsection{AlphaGo y la ampliación del dominio}
+
+Haenlein y Kaplan usan AlphaGo como ejemplo de regreso de las redes neuronales en una etapa de Deep Learning. El sistema de Google logró vencer al campeón mundial de Go, un dominio con un espacio de posibilidades mucho mayor que el ajedrez. El artículo indica que AlphaGo alcanzó ese rendimiento mediante redes neuronales profundas y búsqueda de árboles. \cite{haenlein2019}
+
+La importancia de AlphaGo es que permite ver el cambio de escala de forma concreta. Durante mucho tiempo el ajedrez fue el juego clásico para estudiar IA porque las reglas son precisas y el tablero es discreto. Go ofrece un espacio mucho más grande de decisiones posibles. Un programa no puede depender solamente de explorar todo de manera exhaustiva; necesita aprender patrones y utilizar una búsqueda guiada.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{img/darpa.png}
+\caption{Ejemplo de otra línea de investigación basada en autonomía y percepción. El artículo de Buchanan muestra el vehículo de Stanford en el DARPA Grand Challenge de 2005. Imagen reproducida del artículo fuente.}
+\label{fig:darpa}
+\end{figure}
+
+La fotografía del DARPA Grand Challenge sirve como recordatorio de que la historia de la IA no se reduce a los modelos de lenguaje. En paralelo con la evolución del razonamiento y el aprendizaje, hubo esfuerzos por conseguir vehículos y robots capaces de percibir y actuar en entornos reales. Buchanan subraya que estas aplicaciones permitieron poner a prueba ideas de percepción y planificación fuera del laboratorio. \cite{buchanan2005}
+
+\section{Transformers: otra reorganización de la arquitectura}
+
+\subsection{La idea de atención}
+
+El artículo ``Attention Is All You Need'' propone en 2017 una arquitectura basada en atención, sin depender de la estructura recurrente típica de modelos anteriores. Zhang et al. explican que esta arquitectura permite capturar relaciones de largo alcance y aprovechar procesamiento paralelo, superando dificultades prácticas presentes en RNN y LSTM. \cite{vaswani2017,zhang2023}
+
+La atención puede entenderse, de manera intuitiva, como un mecanismo que decide qué partes de una entrada son más relevantes para interpretar otra parte. En una frase, por ejemplo, una palabra puede necesitar información de otra palabra que se encuentra bastante lejos. Una estructura recurrente procesa la secuencia paso a paso; el Transformer puede calcular relaciones de atención entre muchos elementos en paralelo.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm and 0.9cm, >=Latex,
+box/.style={draw,rounded corners,align=center,minimum width=3.6cm,minimum height=0.9cm}]
+\node[box] (tok) {Tokens o elementos de entrada};
+\node[box, below=of tok] (qkv) {Consultas, claves y valores\\(Q, K, V)};
+\node[box, below=of qkv] (att) {Atención\\ponderación de relaciones};
+\node[box, right=of att] (ffn) {Transformación\\y proyección};
+\node[box, right=of tok] (out) {Representación\\de salida};
+\draw[thick] (tok) -- (qkv);
+\draw[thick] (qkv) -- (att);
+\draw[thick] (att) -- (ffn);
+\draw[thick] (ffn) |- (out);
+\end{tikzpicture}
+\caption{Esquema simplificado de un bloque Transformer. La ilustración es didáctica y resume la relación entre entrada, atención y transformación de la representación.}
+\label{fig:transformer}
+\end{figure}
+
+La importancia histórica del Transformer también está relacionada con el software y los aceleradores. Zhang et al. señalan que el crecimiento de modelos de este tipo fue posible gracias a GPU y TPU, además de grandes conjuntos de datos. Por eso no tendría sentido describir el Transformer como un cambio puramente matemático. La arquitectura, el hardware y la infraestructura de entrenamiento se vuelven una sola historia. \cite{zhang2023}
+
+\subsection{BERT, GPT y modelos fundacionales}
+
+La revisión de Zhang et al. muestra una progresión hacia modelos de mayor escala con BERT y las diferentes generaciones de GPT. BERT se orientó a comprender el contexto de las palabras usando información bidireccional, mientras que GPT mostró el uso generativo de Transformers para producir texto. Con el crecimiento de los parámetros y del preentrenamiento, los mismos modelos pudieron utilizarse en diferentes tareas. \cite{zhang2023}
+
+Esto cambia la relación entre una IA y una tarea concreta. En la etapa de sistemas expertos se diseñaba un sistema muy especializado para un problema. En los modelos fundacionales se entrena una representación general y después se adapta el modelo a tareas particulares. La lógica de desarrollo se vuelve más modular y escalable.
+
+\section{IA generativa y cambio en la expectativa sobre las máquinas}
+
+Los modelos generativos no se limitan a clasificar una entrada. Buscan producir nuevos ejemplos a partir de patrones aprendidos. Zhang et al. muestran la evolución desde modelos generativos como VAEs y GANs hasta Transformers y modelos grandes. La generación puede aplicarse a texto, imágenes, código, audio y otras formas de contenido. \cite{zhang2023}
+
+Esta etapa modifica también la percepción social. Durante décadas la IA se asociaba con sistemas que clasificaban, recomendaban, buscaban o tomaban decisiones sobre conjuntos de datos. Un sistema que genera un texto coherente o una imagen desde una descripción parece más cercano a actividades que antes se reservaban al ser humano.
+
+El artículo de Zhang et al. señala al mismo tiempo que estas capacidades vienen acompañadas de problemas. Los modelos grandes pueden ser difíciles de interpretar, pueden producir respuestas que requieren revisión humana y tienen costos computacionales relevantes. La atención ayuda a analizar qué partes de la entrada recibe mayor peso, pero una visualización de atención no constituye por sí sola una explicación completa del razonamiento del modelo. \cite{zhang2023}
+
+Esto vuelve a conectar con la historia anterior. La representación explícita de la IA simbólica era limitada, pero era visible: una persona podía inspeccionar reglas. Los modelos profundos ofrecen capacidades más flexibles, pero el conocimiento está distribuido entre muchos parámetros y no siempre es sencillo explicar por qué aparece una respuesta concreta.
+
+\section{El papel de Python, CUDA y los frameworks}
+
+La consolidación de Python es una buena forma de observar la relación entre programación y evolución de la IA. En las primeras décadas, LISP fue especialmente útil porque encajaba con la manipulación simbólica. Con el crecimiento de los métodos estadísticos y numéricos se hicieron más importantes C, C++, MATLAB y otras herramientas. Después Python fue ganando espacio por su facilidad para integrar bibliotecas científicas, procesamiento de datos, visualización y entrenamiento de modelos.
+
+No significa que Python haga por sí mismo el trabajo pesado. En muchos sistemas modernos la ejecución intensiva ocurre en componentes optimizados y en GPU, utilizando herramientas como CUDA. La ventaja de Python está en que permite describir experimentos, cargar datos, conectar librerías y controlar el flujo de trabajo sin que el investigador tenga que programar desde cero todos los detalles de bajo nivel.
+
+La historia de los lenguajes enseña algo importante: la programación es parte del conocimiento práctico de una disciplina. Un lenguaje no solo es una sintaxis; puede hacer que una idea sea más fácil o más dificil de experimentar. Esto aparece con claridad cuando se compara el LISP de los primeros laboratorios con el ecosistema de Python, CUDA, TensorFlow y PyTorch de la IA contemporánea.
+
+\section{TinyML: volver a reducir el modelo}
+
+Después de décadas en las que la tendencia fue aumentar la capacidad computacional y el tamaño de los modelos, TinyML introduce una dirección aparentemente opuesta. La meta es ejecutar modelos útiles en microcontroladores y otros dispositivos con recursos limitados.
+
+La documentación de TensorFlow Lite Micro muestra un dato que ilustra la diferencia de escala: el entorno está diseñado para funcionar con una huella muy pequeña y puede ejecutarse sin un sistema operativo completo en microcontroladores de recursos restringidos. \cite{tensorflowmicro}
+
+La importancia de TinyML no está solo en ``hacer modelos pequeños''. También cambia donde se realiza la inferencia. En lugar de enviar todos los datos a un servidor, una parte del procesamiento puede ocurrir localmente. Esto puede reducir latencia, ahorrar comunicación y permitir sistemas que funcionan en lugares donde no hay una conexión constante.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm and 1.0cm, >=Latex,
+box/.style={draw,rounded corners,align=center,minimum width=3.3cm,minimum height=1.0cm}]
+\node[box] (sensor) {Sensor\\micrófono, cámara, acelerómetro};
+\node[box, right=of sensor] (tiny) {Modelo TinyML\\inferencia local};
+\node[box, right=of tiny] (act) {Acción\\alerta, control o decisión};
+\node[box, below=of tiny] (cloud) {Nube\\(opcional)};
+\draw[thick] (sensor) -- (tiny);
+\draw[thick] (tiny) -- (act);
+\draw[dashed] (tiny) -- (cloud);
+\end{tikzpicture}
+\caption{Flujo conceptual de una aplicación TinyML: el dispositivo recibe señales, ejecuta una inferencia local y solo usa la nube cuando resulta conveniente.}
+\label{fig:tinyml}
+\end{figure}
+
+Desde una perspectiva histórica, TinyML resulta interesante porque muestra que la evolución de la IA no es solo una carrera hacia modelos cada vez mas grandes. Existe también una carrera hacia la eficiencia. Después de aprender a entrenar redes gigantes, ahora aparece el desafio de ejecutar modelos útiles con una fracción de esos recursos.
+
+\section{La computadora como condición de posibilidad: reflexión crítica}
+
+La pregunta principal de esta investigación es por qué hoy podemos hacer cosas que en décadas anteriores parecían demasiado costosas. Mi respuesta, después de comparar los artículos, es que no existe una sola causa. Hay una combinación entre teoría, algoritmos, datos, hardware y software.
+
+Primero está la teoría. Sin conceptos como computabilidad, representación, inferencia, aprendizaje estadístico, redes neuronales o atención, el hardware por sí solo no produciría las arquitecturas actuales. Segundo están los algoritmos, porque una misma cantidad de operaciones puede resultar inútil si no hay un procedimiento adecuado para entrenar o buscar. Tercero aparecen los datos. Un modelo moderno puede ajustar una gran cantidad de parámetros porque dispone de muchos ejemplos con los que comparar sus resultados. Cuarto está el hardware paralelo, sobre todo GPU y TPU, que hace posible ejecutar grandes cantidades de operaciones simultáneamente. Quinto está el software, que convierte esa capacidad en algo que un investigador puede experimentar y repetir.
+
+El ejemplo de AlexNet resume muy bien la idea. Las redes neuronales ya existían. Los modelos de convolución no aparecieron en 2012 desde cero. Lo que cambió fue la posibilidad de entrenar una arquitectura profunda con muchos datos y aceleración por GPU. \cite{krizhevsky2012}
+
+El ejemplo del Transformer vuelve a mostrarlo. La atención y la arquitectura propuesta en 2017 fueron importantes, pero su crecimiento posterior dependió de una infraestructura capaz de entrenar modelos enormes y de procesar grandes volúmenes de texto. Zhang et al. destacan precisamente el papel conjunto de los avances arquitectónicos, los conjuntos de datos y la capacidad computacional. \cite{zhang2023}
+
+Por eso no comparto la idea de que ``la IA apareció de repente'' en los últimos años. Lo que ocurrió es una acumulación. Muchas generaciones anteriores dejaron algoritmos, conceptos, lenguajes, metodologías y preguntas. Cuando la infraestructura cambió, esos elementos pudieron combinarse de otra manera.
+
+\section{Del programa que sabe reglas al modelo que aprende representaciones}
+
+La IA simbólica tenía una ventaja que a veces se olvida: era bastante fácil explicar la estructura básica de un sistema. Si una conclusión aparecía por una cadena de reglas, el investigador podía seguirla. El problema estaba en mantener las reglas, cubrir todas las excepciones y representar el sentido común.
+
+Machine Learning reduce la necesidad de programar cada regla, pero introduce otro tipo de dependencia. Ahora el comportamiento depende de los datos usados durante el entrenamiento. Si el conjunto de entrenamiento representa mal la realidad, el modelo aprende una representación deficiente. Haenlein y Kaplan señalan que los desafíos aparecen en la generación de datos, el aprendizaje y la toma de decisiones. \cite{haenlein2019}
+
+Deep Learning lleva esto todavía más lejos. Las representaciones útiles no tienen que ser escritas a mano. Se pueden aprender como transformaciones sucesivas. Eso es una ventaja enorme para imágenes, sonido y lenguaje, pero hace más dificil explicar el mecanismo interno con términos humanos sencillos.
+
+Los Transformers agregan otra capa. En vez de procesar una secuencia solamente como una cadena, pueden comparar relaciones mediante atención. Esto facilita paralelización y permite trabajar con dependencias de largo alcance. El resultado es una arquitectura que se pudo escalar con mucha rapidez. \cite{vaswani2017,zhang2023}
+
+
+\section{Percepción, autonomía y aplicaciones fuera del lenguaje}
+
+Buchanan recuerda que la historia de la IA también está ligada a robots y vehículos autónomos. En un robot, reconocer una escalera, una sombra u otro obstáculo requiere combinar percepción y acción. La dificultad aumenta porque el mundo real no se comporta como un tablero de ajedrez: hay ruido, cambios de iluminación, objetos no previstos y decisiones que deben tomarse rapidamente.
+
+La imagen del rover marciano incluida en el artículo de Buchanan muestra otra dimensión de esta historia. Los vehículos autónomos en el espacio permiten probar métodos de planificación y percepción en situaciones donde el control directo de una persona es limitado. \cite{buchanan2005}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{img/mars.png}
+\caption{Vehículo de exploración marciana mostrado por Buchanan como ejemplo de sistemas autónomos en el contexto de la IA. Imagen reproducida del artículo fuente.}
+\label{fig:mars}
+\end{figure}
+
+Este tipo de aplicaciones ayuda a relativizar la conversación actual sobre modelos generativos. La IA no comenzó con el lenguaje natural y tampoco termina en él. La percepción, la navegación, la planificación, la recomendación y el control siguen siendo problemas importantes.
+
+\section{Creatividad, inteligencia y el problema de la imitación}
+
+El debate sobre creatividad aparece de forma natural cuando se estudian programas capaces de demostrar teoremas, jugar juegos difíciles o generar texto. Buchanan llama la atención sobre el programa LT porque podía producir demostraciones de teoremas y relaciona esa capacidad con una idea de creatividad. Haenlein y Kaplan también discuten la manera en que la IA actual genera resultados cada vez más parecidos a producciones humanas. \cite{buchanan2005,haenlein2019}
+
+Sin embargo, producir un resultado que una persona considera creativo no demuestra necesariamente que la máquina tenga una experiencia subjetiva de creatividad. Turing evitó ese problema al proponer una prueba basada en el comportamiento observable. Desde una perspectiva de ingeniería, eso resulta práctico; desde una perspectiva filosófica, deja abiertas muchas preguntas.
+
+Mi impresión es que esta discusión sigue vigente porque las tecnologías recientes ponen el problema en situaciones cotidianas. Un modelo puede redactar, traducir, resumir o generar código. Pero que pueda realizar una tarea no significa automáticamente que la comprenda de la misma forma que una persona. El artículo de Zhang et al. señala además problemas de interpretabilidad y la condición de ``caja negra'' de modelos con millones o miles de millones de parámetros. \cite{zhang2023}
+
+\section{Riesgos, límites y responsabilidad}
+
+La expansión de la IA trae beneficios, pero también riesgos. Buchanan ya advertía sobre desplazamiento laboral, fallas de máquinas autónomas y pérdida de privacidad. Haenlein y Kaplan agregan cuestiones relacionadas con decisiones empresariales, datos personales y regulación. Zhang et al. discute sesgos, desinformación, consumo de recursos y dificultades de interpretación en los modelos generativos. \cite{buchanan2005,haenlein2019,zhang2023}
+
+Esto vuelve a conectar con los inviernos de la IA. En ese momento se comprobó que las promesas demasiado grandes podían generar decepción. En la etapa actual existe el riesgo contrario: asumir que, porque un sistema produce resultados impresionantes, sus errores o límites dejaron de existir.
+
+
+
+\section{Línea de tiempo técnica y relación con lenguajes}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=0.15cm,y=1cm,>=Latex]
+
+\fill[eraFund]  (1936,-0.35) rectangle (1956,0.35);
+\fill[eraSimb]  (1956,-0.35) rectangle (1974,0.35);
+\fill[eraInv]   (1974,-0.35) rectangle (1980,0.35);
+\fill[eraExp]   (1980,-0.35) rectangle (1987,0.35);
+\fill[eraInv]   (1987,-0.35) rectangle (1993,0.35);
+\fill[eraStat]  (1993,-0.35) rectangle (2012,0.35);
+\fill[eraDL]    (2012,-0.35) rectangle (2017,0.35);
+\fill[eraTrans] (2017,-0.35) rectangle (2025,0.35);
+\fill[eraTrans] (2025,-0.35) -- (2025,0.35) -- (2033,0) -- cycle;
+\draw[thick] (1936,-0.35) rectangle (2025,0.35);
+
+\foreach \y in {1936,1956,1974,1980,1987,1993,2012,2017,2025}{
+  \draw (\y,0.35) -- (\y,0.55);
+  \node[above,font=\tiny] at (\y,0.55) {\y};
+}
+
+\draw[gray,very thin] (1946,0.55)   -- (1946,0.95);
+\node[align=center,font=\scriptsize\bfseries] at (1946,1.15) {Fundamentos\\del c\'omputo};
+\draw[gray,very thin] (1965,0.55)   -- (1965,1.55);
+\node[align=center,font=\scriptsize\bfseries] at (1965,1.75) {\'Epoca simb\'olica\\\textit{LISP}};
+\draw[gray,very thin] (1977,0.55)   -- (1977,0.95);
+\node[align=center,font=\scriptsize] at (1977,1.15) {1er\\invierno};
+\draw[gray,very thin] (1983.5,0.55) -- (1983.5,2.25);
+\node[align=center,font=\scriptsize\bfseries] at (1983.5,2.45) {Sist. expertos\\\textit{Prolog / LISP}};
+\draw[gray,very thin] (1990,0.55)   -- (1990,0.95);
+\node[align=center,font=\scriptsize] at (1990,1.15) {2do\\invierno};
+\draw[gray,very thin] (2002.5,0.55) -- (2002.5,1.55);
+\node[align=center,font=\scriptsize\bfseries] at (2002.5,1.75) {Aprendizaje estad\'istico\\\textit{Python / C++}};
+\draw[gray,very thin] (2014.5,0.55) -- (2014.5,0.95);
+\node[align=center,font=\scriptsize\bfseries] at (2014.5,1.15) {Deep Learning\\\textit{Python + CUDA}};
+\draw[gray,very thin] (2021,0.55)   -- (2021,2.25);
+\node[align=center,font=\scriptsize\bfseries] at (2021,2.45) {Transformers / LLM\\\textit{Python}};
+
+% Dartmouth 1956
+\draw[dashed] (1956,-0.35) -- (1956,-1.0);
+\node at (1956,-1.25) {\iconbulb};
+\node[align=center,font=\scriptsize] at (1956,-1.75) {\textbf{1956}\\\textit{Dartmouth}};
+
+% Deep Blue 1997
+\draw[dashed] (1997,-0.35) -- (1997,-1.8);
+\node at (1997,-2.05) {\iconpawn};
+\node[align=center,font=\scriptsize] at (1997,-2.55) {\textbf{1997}\\\textit{Deep Blue}};
+
+% AlexNet 2012
+\draw[dashed] (2012,-0.35) -- (2012,-1.0);
+\node at (2012,-1.25) {\iconeye};
+\node[align=center,font=\scriptsize] at (2012,-1.75) {\textbf{2012}\\\textit{AlexNet}};
+
+% Transformer 2017
+\draw[dashed] (2017,-0.35) -- (2017,-1.8);
+\node at (2017,-2.05) {\iconnet};
+\node[align=center,font=\scriptsize] at (2017,-2.55) {\textbf{2017}\\\textit{Transformer}};
+
+\end{tikzpicture}}
+\end{center}
+
+\vspace{1cm}
+
+\begin{longtable}{p{0.4cm}p{1.6cm}p{3.0cm}p{4.2cm}p{3.0cm}}
+\caption{Cronolog\'ia t\'ecnica de la evoluci\'on de la IA}\\
+\toprule
+ & \textbf{Periodo} & \textbf{Hito} & \textbf{Paradigma / tecnolog\'ia} & \textbf{Lenguajes / ecosistema}\\
+\midrule
+\endfirsthead
+\toprule
+ & \textbf{Periodo} & \textbf{Hito} & \textbf{Paradigma / tecnolog\'ia} & \textbf{Lenguajes / ecosistema}\\
+\midrule
+\endhead
+
+\tikz\fill[eraFund](0,0) rectangle (0.3,0.3); & 1936--1945 & Computabilidad y computaci\'on electr\'onica & M\'aquina de Turing, computaci\'on universal, criptograf\'ia y primeros computadores & C\'odigo m\'aquina, ensamblador\\
+\tikz\fill[eraFund](0,0) rectangle (0.3,0.3); & 1950 & Test de Turing & Juego de imitaci\'on; inteligencia como desaf\'io experimental & Ensamblador, primeros lenguajes de alto nivel\\
+\tikz\fill[eraSimb](0,0) rectangle (0.3,0.3); & 1956 & Dartmouth & Nacimiento formal de la IA como disciplina & FORTRAN, IPL; posteriormente LISP\\
+\tikz\fill[eraSimb](0,0) rectangle (0.3,0.3); & 1950s--1960s & Primeros programas & B\'usqueda, heur\'isticas, demostraci\'on de teoremas, aprendizaje temprano & LISP, IPL, POP\\
+\tikz\fill[eraSimb](0,0) rectangle (0.3,0.3); & 1960s & Lenguaje y sistemas de conocimiento & ELIZA, DENDRAL, representaci\'on simb\'olica & LISP y sistemas simb\'olicos\\
+\tikz\fill[eraInv](0,0) rectangle (0.3,0.3); & 1970s & IA simb\'olica y primer invierno & Sistemas expertos, razonamiento basado en reglas & LISP, Prolog\\
+\tikz\fill[eraExp](0,0) rectangle (0.3,0.3); & 1980s & Auge de sistemas expertos & Bases de conocimiento y motores de inferencia & LISP, Prolog, C\\
+\tikz\fill[eraStat](0,0) rectangle (0.3,0.3); & 1990s & Aprendizaje estad\'istico & M\'etodos probabil\'isticos, \'arboles, SVM, redes neuronales pr\'acticas & C/C++, MATLAB, comienzos de Python\\
+\tikz\fill[eraStat](0,0) rectangle (0.3,0.3); & 1997 & Deep Blue & B\'usqueda masiva y evaluaci\'on para ajedrez & C/C++, hardware especializado\\
+\tikz\fill[eraStat](0,0) rectangle (0.3,0.3); & 2000s & Big Data & Aprendizaje estad\'istico a gran escala, Web, miner\'ia de datos & Python, Java, C++, R\\
+\tikz\fill[eraDL](0,0) rectangle (0.3,0.3); & 2012 & AlexNet & CNN profunda + GPU + ImageNet & Python/CUDA y ecosistema cient\'ifico\\
+\tikz\fill[eraDL](0,0) rectangle (0.3,0.3); & 2013--2016 & Deep Learning y modelos generativos & VAE, GAN, redes profundas, aprendizaje por refuerzo & Python, CUDA, frameworks de DL\\
+\tikz\fill[eraTrans](0,0) rectangle (0.3,0.3); & 2017 & Transformer & Autoatenci\'on y paralelizaci\'on & Python, TensorFlow/PyTorch y aceleradores\\
+\tikz\fill[eraTrans](0,0) rectangle (0.3,0.3); & 2018--2020 & Modelos fundacionales & BERT, GPT y preentrenamiento a gran escala & Python, GPU/TPU, clusters\\
+\tikz\fill[eraTrans](0,0) rectangle (0.3,0.3); & 2020s & IA generativa y multimodal & LLM, generaci\'on de texto, imagen, audio, c\'odigo y modelos multimodales & Python, APIs, aceleradores especializados\\
+\tikz\fill[eraTrans!60](0,0) rectangle (0.3,0.3); & 2020s & TinyML / Edge AI & Inferencia local en microcontroladores y dispositivos de bajo consumo & C/C++, MicroPython/Python en desarrollo, toolchains de ML\\
+\bottomrule
+\end{longtable}
+
+La tabla permite ver que los lenguajes no desaparecen al cambiar el paradigma; cambia la forma en que se usan. LISP fue adecuado para la manipulación simbólica y Prolog para lógica y representación de conocimiento. C y C++ tuvieron importancia cuando el control del hardware y el rendimiento eran prioritarios. Python se consolidó después como una capa para experimentar, integrar librerías y coordinar el ecosistema de aprendizaje automático. CUDA aparece como una pieza relevante cuando las GPU se convierten en plataformas de cálculo para entrenamiento.
+\newpage
+
+\section{Conclusiones personales}
+A modo de conclusión general, la evolución de la Inteligencia Artificial demuestra que este campo no surgió de un día para otro, sino que es fruto de una larga transición tecnológica a lo largo de décadas. En sus inicios, el enfoque principal era la IA simbólica, en donde los investigadores tenían que escribir manualmente y de forma explícita todas las reglas lógicas para intentar representar el mundo. Sin embargo, como esto resultaba muy difícil de mantener para situaciones complejas, la tendencia fue cambiando hacia el aprendizaje automático, donde se le permite al sistema aprender representaciones y patrones por sí mismo usando ejemplos
+
+Lo más interesante que me llevo de esta investigación es darme cuenta de que muchas ideas matemáticas, como las redes neuronales, ya existían desde hace mucho tiempo. Si hoy vemos resultados tan impresionantes con el Deep Learning o arquitecturas como los Transformers, no es magia, sino que por fin se juntaron tres cosas clave: algoritmos mejorados, una cantidad gigantesca de datos (Big Data) y computadoras con hardware súper potente, especialmente gracias a las GPU. Además, es valioso recordar que la IA no se trata únicamente de generar textos o imágenes de moda; también tiene aplicaciones físicas muy importantes, como la percepción en vehículos autónomos y la creación de modelos eficientes para dispositivos pequeños (TinyML).
+
+creer ciegamente que las máquinas tienen una inteligencia humana o creatividad real. La historia de los "inviernos de la IA" nos enseña que prometer de más siempre termina en decepción. Por lo tanto, como futuros profesionales, debemos ver a la IA como lo que es: una herramienta estadística muy poderosa que requiere que tomemos responsabilidad sobre cómo manejamos los datos, sus sesgos y los límites que tiene al aplicarla en el mundo real
+
+%Después de revisar los tres artículos y relacionarlos con las fuentes técnicas, considero que la historia de la IA se entiende mejor como una sucesión de soluciones parciales que como una sola línea de progreso. La IA simbólica enseñó a representar problemas, construir reglas, hacer búsqueda y formalizar conocimiento. Los sistemas expertos demostraron que el conocimiento especializado podía producir resultados útiles, pero también dejaron claro que mantener reglas para un mundo complejo tiene limites.
+
+%Los inviernos de la IA no fueron únicamente una época negativa. Sirvieron para bajar expectativas y mostrar que una demostración en un dominio específico no equivale a inteligencia general. La transición hacia Machine Learning no destruyó todo lo anterior; cambió el lugar donde se buscaba la solución. En lugar de escribir todas las reglas, se comenzó a aprender parámetros a partir de ejemplos.
+
+%Deep Learning hizo visible otra lección: la teoría puede existir durante muchos años antes de que el hardware y los datos permitan explotarla a una escala grande. AlexNet es un ejemplo claro de esta convergencia entre arquitectura, datos y GPU. Los Transformers repitieron el patrón desde otro ángulo: una arquitectura nueva más una infraestructura de entrenamiento suficientemente grande.
+
+%La mención de la máquina ``Christopher'' también me deja una lección sobre cómo se aprende historia de la tecnología. Las películas pueden ser una buena puerta de entrada, pero no deben confundirse con documentación histórica. La máquina que vemos asociada con ese nombre en el cine está basada en la Bombe real, pero el nombre ``Christopher'' pertenece a la narración cinematográfica. Separar ambas cosas ayuda a comprender mejor tanto la historia como la película.
+
+%Finalmente, creo que la parte más interesante del momento actual es que existen dos movimientos al mismo tiempo. Por un lado, los modelos generativos tienden a crecer y necesitan mucha capacidad de cómputo. Por otro, TinyML intenta llevar modelos pequeños a dispositivos con recursos mínimos. Eso significa que el futuro de la IA no consiste en una sola dirección. También depende de aprender a hacer más con menos.
+
+%La historia completa deja una idea sencilla: una máquina no se vuelve útil solo porque tenga más procesamiento. Hace falta una representación adecuada, un algoritmo apropiado, datos suficientes y herramientas que permitan convertir la teoría en experimentos. La computadora moderna no inventó las ideas de la IA, pero sí cambió el tamaño de los problemas que podemos intentar resolver.
+\newpage
+\addcontentsline{toc}{section}{Anexos} 
+
+
+\thispagestyle{fancy}
+%\pagenumbering{roman}
+%\setcounter{page}{1}
+\includepdf[pages={1}]{paguina1.png}
+
+
+\newpage
+\thispagestyle{fancy}
+%\pagenumbering{roman}
+%\setcounter{page}{1}
+\includepdf[pages={1}]{paguina2.png}
+
+\newpage
+\thispagestyle{fancy}
+%\pagenumbering{roman}
+%\setcounter{page}{1}
+\includepdf[pages={1}]{paguina3.png}
+
+\newpage
+\thispagestyle{fancy}
+%\pagenumbering{roman}
+%\setcounter{page}{1}
+\includepdf[pages={1}]{paguina4.png}
+
+\newpage
+\newpage
+
+
+
+\clearpage
+% \section*{Bibliografía}
+% %Agrega las referencias utilizadas.
+% \addcontentsline{toc}{section}{Bibliografía} 
+% \printbibliography
+
+\clearpage
+%\Urlmuskip=0mu plus 1mu\relax
+\addcontentsline{toc}{section}{Bibliografía} 
+\bibliographystyle{apalike}
+\bibliography{referencias_IA} 
+% @article{buchanan2005,
+%   author = {Buchanan, Bruce G.},
+%   title = {A (Very) Brief History of Artificial Intelligence},
+%   journal = {AI Magazine},
+%   volume = {26},
+%   number = {4},
+%   year = {2005},
+%   pages = {53--60},
+%   publisher = {American Association for Artificial Intelligence}
+% }
+% 
+% @article{haenlein2019,
+%   author = {Haenlein, Michael and Kaplan, Andreas},
+%   title = {A Brief History of Artificial Intelligence: On the Past, Present, and Future of Artificial Intelligence},
+%   journal = {California Management Review},
+%   volume = {61},
+%   number = {4},
+%   pages = {5--14},
+%   year = {2019},
+%   doi = {10.1177/0008125619864925}
+% }
+% 
+% @article{turing1950,
+%   author = {Turing, Alan M.},
+%   title = {Computing Machinery and Intelligence},
+%   journal = {Mind},
+%   volume = {59},
+%   number = {236},
+%   pages = {433--460},
+%   year = {1950},
+%   doi = {10.1093/mind/LIX.236.433}
+% }
+% 
+% @article{milkowski2022,
+%   author = {Miłkowski, Marcin},
+%   title = {Turing's Conceptual Engineering},
+%   journal = {Philosophies},
+%   volume = {7},
+%   number = {3},
+%   pages = {69},
+%   year = {2022},
+%   doi = {10.3390/philosophies7030069}
+% }
+% 
+% @article{abramson2011,
+%   author = {Abramson, Darren},
+%   title = {Descartes' Influence on Turing},
+%   journal = {Studies in History and Philosophy of Science},
+%   volume = {43},
+%   year = {2011},
+%   pages = {1--9},
+%   doi = {10.1016/j.shpsa.2011.09.004}
+% }
+% 
+% @article{grosz2012,
+%   author = {Grosz, Barbara J.},
+%   title = {What Question Would Turing Pose Today?},
+%   journal = {AI Magazine},
+%   volume = {33},
+%   number = {1},
+%   pages = {73--76},
+%   year = {2012}
+% }
+% 
+% @article{zhang2023,
+%   author = {Zhang, Emma Yann and Cheok, Adrian David and Pan, Zhigeng and Cai, Jun and Yan, Ying},
+%   title = {From Turing to Transformers: A Comprehensive Review and Tutorial on the Evolution and Applications of Generative Transformer Models},
+%   journal = {Sci},
+%   volume = {5},
+%   number = {4},
+%   pages = {46},
+%   year = {2023},
+%   doi = {10.3390/sci5040046}
+% }
+% 
+% @inproceedings{krizhevsky2012,
+%   author = {Krizhevsky, Alex and Sutskever, Ilya and Hinton, Geoffrey E.},
+%   title = {ImageNet Classification with Deep Convolutional Neural Networks},
+%   booktitle = {Advances in Neural Information Processing Systems},
+%   volume = {25},
+%   year = {2012}
+% }
+% 
+% @article{vaswani2017,
+%   author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+%   title = {Attention Is All You Need},
+%   journal = {Advances in Neural Information Processing Systems},
+%   volume = {30},
+%   year = {2017}
+% }
+% 
+% @article{silver2016,
+%   author = {Silver, David and Huang, Aja and Maddison, Chris J. and Guez, Arthur and Sifre, Laurent and van den Driessche, George and Schrittwieser, Julian and Antonoglou, Ioannis and Panneershelvam, Veda and Lanctot, Marc and others},
+%   title = {Mastering the Game of Go with Deep Neural Networks and Tree Search},
+%   journal = {Nature},
+%   volume = {529},
+%   pages = {484--489},
+%   year = {2016},
+%   doi = {10.1038/nature16961}
+% }
+% 
+% @article{natale2024,
+%   author = {Natale, Simone and Henrickson, Laura},
+%   title = {The Lovelace Effect: Perceptions of Creativity in Machines},
+%   journal = {New Media \& Society},
+%   volume = {26},
+%   number = {4},
+%   pages = {1909--1926},
+%   year = {2024},
+%   doi = {10.1177/14614448221077278}
+% }
+% 
+% @article{burrell2016,
+%   author = {Burrell, Jenna},
+%   title = {How the Machine 'Thinks': Understanding Opacity in Machine Learning Algorithms},
+%   journal = {Big Data \& Society},
+%   volume = {3},
+%   number = {1},
+%   pages = {1--12},
+%   year = {2016},
+%   doi = {10.1177/2053951715622512}
+% }
+% 
+% @misc{dartmouth2026,
+%   author = {{Dartmouth College}},
+%   title = {Our Story: Where AI Was Born},
+%   year = {2026},
+%   howpublished = {\url{https://ai.dartmouth.edu/our-story}},
+%   note = {Consulta: 5 de septiembre de 2026}
+% }
+% 
+% @misc{tensorflowmicro,
+%   author = {{TensorFlow}},
+%   title = {TensorFlow Lite para microcontroladores},
+%   year = {2022},
+%   howpublished = {\url{https://www.tensorflow.org/lite/microcontrollers?hl=es-419}},
+%   note = {Consulta: 5 de septiembre de 2026}
+% }
+% 
+% @misc{wired2014,
+%   author = {Watercutter, Angela},
+%   title = {How Designers Recreated Alan Turing's Code-Breaking Computer for The Imitation Game},
+%   howpublished = {Wired},
+%   year = {2014},
+%   month = {November},
+%   note = {21 de noviembre de 2014}
+% }
+% 
+% @misc{geographbombe,
+%   author = {Petticrew, Ian},
+%   title = {A Turing Bombe, Bletchley Park},
+%   howpublished = {Geograph / Wikimedia Commons},
+%   year = {2009},
+%   month = {October},
+%   note = {31 de octubre de 2009}
+% }
+\end{document}
+
+
+
+
+% +;;;;++++;++;;;++;++++;;;++++++++++++;;;+++;;+++;;;;;;;+++++;++++++;;++;+++++++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;++++++++;;+++++++;;+;;++++;;+++++;;;+++;;+++;;;++++++;++;;;++++++;+++++++++;;;;;;;;;+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% +++++;;;;;;;;;;;;;;;;;+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;+++;;;+++++++++++++++;;++;;;;++++++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::::;::;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;+;;;;;;;;;;;;;;;;;;;;;;;;+;;;;;;+;;;;+;;;;;;;;;;;;;;++;;;++++++++++++++++++;;;++x++++++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;:::::;;;;;;;;;;;;;;;;;;;;;;;:
+% ;;;;;;;;;;;;++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;+;;;+;;;;;;;;++;;;;;++++++++++;;+;+x++;++xx+++++;;;++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;::;;;;;;;;::;::;::;;;;;;;;;;;;;;;;;;;;;;
+% ;+++;;+;;;;+++;+;;;;;;;;;;;;+++++++;;;;;;+++++++;;;+++;;;;++++++;;+++++++++;;++x++++++++;;++;;+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::;;:;;::;;;;;;;;;;;;;;;;;:;::
+% ;;;;;;;;;;;;;+;;;;;;;+;;;;;;;;;;;;;;;+;;;+;;;;;;;;;++;;++++++++++++++x++;;+++++x++++++;+++++;++x+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;::::;;;;;;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;:
+% ;;;;;;;;;;;;;;;;;;;;;;++;;;;;;;++;;;;;;+++++++;;;;;++++++++++++++;;;;+++++++++++;++++++++;;;+xXx++;;;++;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;:;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;:::::;;;
+% ;;;;;;;;;;;;;;;;;;;;;;+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;+++++;;;;;;;;;;+++++++++++;+++;+++++++++;+x+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::::;:::;;;;;;;;;:::::;;::::;;;;;;;;;;;;:;:::;::;;;;;;;;;::;;;;;
+% ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;+;;;;;;;;;+;;;;;;;;;;;;;;;++++;;;;+;++++;;;;;++++++++++++x+++++++++++++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::::;;;;;;:;::::;;;:;;;;;;;;;;;;;;;;::::::;;;;;;;;;;:::;::
+% ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;+++++++++;++++++;;;;;+++++++++++xxxxxxxx++x+++;;++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;:;;;;;;;;;;;;;;;;;;;;;::::::::;;;;;;;:;;;;;:;;;:;;;;:::;;;:;;;;;;;;;;;;;;;;;;;;;;:;;;;:;;;
+% +;+++;;+++++;;++++++++++++++++;;;;;;;+++++++++++++++++++xx++x+++++;;;+++++++++++xxXXXxxXXXXxxXXXXXx+;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::::;;;;;;;;::;;;;;;;;;;;::;;;;;;;:::;;;;;;;;;;;;;;:::::::
+% ;;;++;;++++++;;++;++++;;;;;;;;+;;;++;;+;;;++;+++++++++++x++++++++;++++xxXxXxxxxxxxxXXxXxXXXXX$$$XXXXX+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::;;;;::;;;;;;;;;;;;:::;;:;;::::;;;;;;;;;;;;;;;;::;;;;;;;::;;;::;;:;;;;;;;;;;;;;;;;;;;::
+% ;;;;++++++++;;;;;++;;;;+++;+++++++++++++++++++++++++++++++++++++++xxxXXXXXXxXXXxXXXxX$$XX$$X$$$$$$$$$Xx;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::;;;:;;;:;;;;;:::;;;;;;;;;;;;;;;;;:::;;::;;;;;;:::::;:;;;;;;;;;;;;;;;;;;;::::
+% +;;;;+;+;;;+++++;;+++++;;;+++++++;++++++++++++++++++++++++++++++xxXXxXXXXXXXX$$XX$$&&&$&&$XXX$$$$&&&$$Xx;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::::;;;;;;;;;;;;;;;;;;::;;;;;;;;:;;;;;::;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;;;;;;;;+;;;;;;;;;;;;;;;;;;;;;;;;;;;+;++++++++;;++++++;;+++xXXXXXXXXx+xXXXX$&&&&&&X$$XX$$$$&&$$$$$x;;;;;;;;;;;::::;;;;::::;;;;::;;;;;;;;;;;;;;;;;;;;:::;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;;:::;;;;;:::::::;;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;;;;;;;;;;++++;;;;;;;;;;;;;;;;;;;;;;;;+;++++++;;;+;;;;;;;;++xxxxxxxxxxxxx$$$$XX$&$$&$$X$$$XX$X$X$XXx;;;;;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;;;;;::;::;:::;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ++++++++;;;;;;;+++++++;++;;;++++++++;;;;++++;;;;;;;;;+++;;;;;;;;++x+++xXXxxxx+XX$$&$X&&$&&&&$$$&&XX&&&$$$$x+;;;;;:;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;;;;;+;;;;;;;;;;;;++++;;++;;;;;;;+;;+++++++;;++++;;;;;;;;+;;+;;;+x+x+XxX$$X$$$$$$X$$$&&$$$&&x$$X$$$$Xx++++;;;;;;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ;++;;;;;;+;;;;;;;;;;;;+;+++;;;+;;;;;;;;;;;;++++++++++++;+;;;;;;;;;;+;;+++++X$xx+xxXX$$Xxxx$&&$X&$&&$$$XxXXXXx+;;;;;;;;;;;;;;;;;;++;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;+;;;;+++;;++;;+;;;;;;;;;;;;;+;;+++++;+X$+;;+xxX$&&X$&&$$&&&&&&&X+;;++xXx;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;++;;+++++;;++++++;;;;;;;;;;;;;+++++++++++++XX+Xx++;;xX+X$&$$$XxxX$&&&&XxxXXx++x:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;;;;;+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;++++;;+;;;;;;;;;;;;++;+x+;;++++;+XXxx+;++xXX&$XXx+;+;;;+X$&$$&&$XX+;::;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;;;;;;;;;;;;;;+;;;;;;;;;;;+;;;++;;;;;++;;+++;;;;;;;;;;;++;;++++++++;+x$X+++++x$$$xxxxXX$$X+;;xX$$$$XXX+;::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::;;;;;;;;;;;;;;;;;;;;;;;
+% ;;;;;;;;;;;;;;;;;;;;;+;;;;;;;;;;;;;;;;;;;;;++++++++;;;;;;;:;;;;+;++++;;+++xxxx++;;xXXXX$&&&&&$$$++;;X$&&&Xx++x;:::;;;;;;;;;;;;;:::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::;:::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::;;;;::;;;;;;;;;;;;;;;;;;;;;::
+% ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;++;+++;;;+++;;;;;;;;;;;++++;;++XXxx++++xxx+++X$xxX$&&&$;+x++X&&$+++xx;::;;;;;;;;;;;;;;;;:::;;;;;;;;;;;;;;;;;;;;;;:::::::::::::::;;;;;;;;;;;;;;;;;;;;:;;;;:;;:;;;;;;::;;;;;;;;;;;;;;;;;:::;;
+% ;;;;;;;;;;;;++;;;;;;;;;;;;;;;;;;;;+++;++;;;;;++++++;++;;::;;;;+++;;;+;;;xXxxxx+xXXXxxx+X&&$&&$X$xxXXx+xX&&Xx+;XX;::;;;;:;;;;;:;;;:;;;:::;;;;;;;;;;;;;;;;;:;:::::::::::::::::;;;;;;;;;;;;;;;;::::;;::::::;;;;::::;;;;;;;;;;;;;;:::::;;
+% ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;+++++;;++;;+;+++;;;;;++;;+xXXXx+x+;;+++;+xXXXXXXX$XXX$x;++xxX$$X&&XXxx+X$$&X$XXX;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::::::;;::::::::::::::;;;;;;;;;;;;;;;;:::::;;;:::::;;;;:;;;;;;;;;;;;;:::::::;
+% +;;;;;;;;;;;;;;;;;;;;;;;;;;++;;;;;++++;;;;;+++++++++++++xX+;;;+++x+;;x+;+xXXxxXXXXXXX$&$$$$Xxxx&&$XXx++X$&&$xXx+;::;::;;;;;;;;;;;;;;;:;;;:;;;;;;;;;;;;:::;:;;::;:::::::::::::::;;;;;;;;;;;;;;::::;;;;::::;;;;;;;;::;;;;;;;;:;;;;;;;::
+% ;;;;;;;;;;;;;;;;;;;;;;;++;;;;+;;;++++++++++++++++++++x;+&$XxXXxxx;;;++xx+++++xxxx+++x$$&&&$XX$&&&&&+&$x+xX&&XxX+;;;;;;;;;:;;;:;;;;;;;;;;;:;;;;;;;;;;;::::::;:::;::::::;:::::::;;:;;;;;;;;;:::;::;;;:;;;:::;;:;;;;:::::;;;;;:;;;;;;;::
+% +;;;++;;;+;;;;;;;;;;;;;;;;;;;;;;;;;;+++++;+++++++++++++;x&&x+$&&x:;++++x++;;;++++++xxX$$&&$XX$$&&&+x&&$XxX&&x+x;::;::;;;;;;;:;;;:::::::;;:::;;;;;;;::::::::::::::::::::::::::::::::::;;::::::::::::::;:::::::::::::::::::;;::::::;;::
+% +;;++++;;+;;;;;;++;;;;;;;;;;;;;+++++++++++++++++++++++;;:;xXxX&&+;:;;xx++;;+;;;;;++++X$X$$$$$$$&&&++X;.::;xxxXx+;;;;;;::;;;;;::::;;;;;;;;;;:;;;;;;;:::::::::::::::::::::::::::::::::;;::;;::::::::::;;;::::::::::::::;;;;;;;;;::::::;
+% ;;;;;;;;;;;;;+;;;;;;;;;+;;;;;;;;++;;+++++++++++;;;;;::;;:::;xXX&&;;;:xX++;;;;+;;;;+;;+++x$$$$$$&&&$x&&x;+++;::::::::::;;;;;;+X$X+;;:::;;::::;;;;;;;::;;::;;::::;:::::::;;:::::::::;;;;;:::::::::::::::::::::::::::;;;;;;;;;;;;;;;::::
+% ;;;+;;;;;;;;;;;;;;;;;+;;;;++++++;;;++++;++++++;;::::::::::::;X$&&$x++xx+++;;++;;;;;;+xx+++XX$$&&&$$&$x+;::::::::::;;;;+xX$$$&&&&&&&$$x++;;;;;;;;;;;;;::::;::::::::::::::::::::::::::;;;;::::::::::::::::::::::::;;;:;;;;;;;;;;;;:::::
+% ;;;;;;;;;;;;;;;;;;;;;;;;+;;;;++;;;;;;+++++++;;::::::::::::::::;x$$++xXXX++;+x+++++;;+xXX;xxX$$&&&&X+;::;;:::;;;;;::::;xX$$$$$$$$$$$$$$$$$$x+;:;;;;;;;;;;:::;;::;;;;;;;;;:::::::;;;;;;;;;;;;;;::::::::::::::::::::;;;;;;;;;;;;;;;;;:::
+% +;;;;;;;;;;;+;;;;;;;;;;;;++;;;;;;;+;;;;+++;;:::;;;:::::::::;;::::;+++xxx+;;;xx+;+++++xXxx+;+xXXXx+:::::::;;;::;:;+++x$$$XXX$$$$$$$$X$$&$XXXXx;;;;::;;:;;;::::::::::::::::::::::;;;;;;;;;;;:::::::::::::::::::::::::;;;;:::;;;;;;;;;::
+% ;;;;;;;;;;;;;;;;++;;;;;;;;+++;;;;;++;;+++;;::;;::::::::::::::::::;::::;;;:;+++++;+++xx+Xx+;;;;;:::::;;;;;;;+xxXxxX$XX$$$&$&&$&&$$$$X$&&&$$$$$$X+::;;:;;;::::::;;;::::::::::::;;;;;;;;;;;;;::;;:::::::::::::::::;;:;;;;;;;;;;;;;;::;::
+% ;;;;;;;;;;;;;++;;;;;;;;;;;++;;;;;+++++++;::;;;;;:::;;;;:::::::::::::::::;;;;++;+++;+++++;;;;;;:::::;;;:;xXx+X$$XXX$XXXXX$$$Xx$$XXX$$&&&&&$$$$$$$x+;;;;;;;;::::::::::::::::::;;;;;;;;;;;:;;;;;;:::::::::::::;::;;::;;;::;;;;;;;;:;;;;;
+% ;;;;;;;;;;++++;;;;;;;;;;;;;;;;;;+++++;;:::::;;;:::;;;;;;;;;::::::::::::;;;;;;;++++;;;;+;::;;::;;;;++;:;++++++++;;:;+X$X+++++;+;+x$$XX$$$&&&$$$$$XXx;::;;:;:;:::::::::::::;;:;;;;;;;:;;::::;;;;:::::::::::::::::;:;;::;::;;;;:::::::::
+% ;;;;;;;;;;++++++;;;;;;;;;;;;;++;+++;;;:::;;;;;;;;;:;;::;;;;;:::::::::;;;;+;;++++;;;;;+;;;;;;;:;;+xx;;x$$Xxx$$$+;++X$&$X$&&&$XXXX$$$$$&&$$$$&$$$XXXXXx;:;;:;;;:::::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;::::::::;;;:;;;::;;;;;;;:::;;;;;;;;
+% ;;;;;;;;;;;;;+++;;;;;;;;;;;;;;+++;;:::::::;;:;;;;:;;;;;;:;;;;;::::.::;;;;;+++xx+;;;;:;;;::;;;;;;xX+;;xXx++X$$xxx+;+x$$X$$$&$XXXXXXX$&&&$$&&$&&&&$$$$XXx+;:;;;;;;::::::;;;;::::;:::;::;;:;;:::;;;::;;;::::;;;::;;;;::::::;;;;:::::;::;
+% +;;++++;;;;;++;;+++;;;++;;;+++;;::::::::;;;::::::;;;;;;;:;;;;;;;::;::;:;;++xx++:;:::;;;;;:::;;;xxx$$x;+$$Xxx+;x+;+;;+x+++;+++xX$$$Xx$&&$$$$$$&&$&&&&$$$$$X::;;;:;::::;;::::;;::::;;::;:::;;;;;;;;;;;;;:;;;;;;;::::::;;;;;;;;:;;;::;::
+% ;+++++;;;;;;;;;;;;;;;;+;;;;;;;::::::::::;::;:::::::;;;;;;;;;;;;;;;.:;;;;;;;+;;+;;;;;;;;:;::;;;+xXX$$x:;xxXX$$$X$$XX$&X++++x++;+X$$$$$&$$$$X$$$$&&&&&&&$$$XX;:;;;;:;;;;;;;;;;;;;;;;;;;;;;;;:;;;::;;::;;;;;;;;;;::;;;:;;;;;;;;::::;;:;;
+% ++++++++;;++;;;;;;;++;+;++;:::::::::::;;;;:;;;;;;;::::;;;;;;;;;;;;::;:::::;;++;;:;:::;;::::;;;;+xXX$$$$X+;x$$+xxXxx$Xxxx+;+++xxxXXX$&&$$$$$X$$$$$&&&$$$$$$XX+:;;;::::::::;;;;;::;;::::::::::;;;;;;;;;;::;;;;;;;:;::::::::::::::::::;;
+% ;;;;;;;;;;;;;;;;;;;;;;;++;:::::::::;;;;;;;;;;;;;;;;;;::;;;;;;:;;;;:::;:::;;;;;;;;;;::::;:::;;;;xxX$X$&&X+:+XXXX&Xxx++;;;;;;;+xxXXxxX$$$$$$$X$$$$$$$$&&&&&$$Xx+;;:::;;::;;;;:;;;:;;;;;;:;;:::::::;;;;:::::;;;:;;;::;;::::;;;;::;;;;;;;
+% ;;;;;;;;;;;;;;;;;;;;;;;;:::::::::;;;;;;;;;;;;;;;;;+;;;;:::;;;;;;;;;;;;::;;:::;;;::;:::::::::;;+xXXx+xxXxxx+;;;++xX$Xxx++;;++xxx+xX$$X$$$X$$XXxxXX$$$$$&&&$X$X++xx+;:;:;:::;;;;;;;;;;;;;:::;;;;;;;::::::::::;;;;;;;;:::::;;;;::;;;;:::
+% ;;;;;;;;;;;;;;;;;;;;;;;:::::::::::::::;;;;;;;;;;;;;;;;;;;::;;;;;;;;;::;;;;;;;;;;;;;::::::::;;;+x+++;;++x$$Xxx+XXx++x++;+;;++xX$$XxX$&$$&&&&&&&&&$$$$$&&&$$&$$x+;;+;:;::::::::::;;;::::::;;::;;;::::;:::::::::::::::::::::::;;;;;;;:::
+% ++++++++++++++;;;;;;;::::::::::::;;::;;;;;;;;;;;;;;;;;;;;;:::;;;::;::;;;:::;;;;::::::::::::::;++:;;;;;++x+++;+$$&X;;;;;;;;;;;++++++xXXXxxxXXX$$XXXxX$$$$$XXXxxx;++;:::::::::::::::::::::;;;::;;::::::::::::::::::::::::::::::::::::::
+% +++;;;+;;;++;;;;;;;;::::::::::::::::::;;;;;;;;;;;;;;;;;;;;;;;::::;;::;;;+;::;;;:::::::;::::::;+++xx+;;+++x$X;;X&&xxXx+;+x+;++;+x++;:+;;+xXX$$$XXXXXX$&&&&$XXXxXx+;:::;;:::::::::::;;;;;;;:::;::::::::::::::::::::::;::;::;;;:::::::::
+% +++;+++++++++++;;;;;::::::::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;::::;:::::;;;;;;::::::::::::;;;;;+X$x;;;::;x$&&;$&$XX;+++;;+++;+;++++++++;;;;+xxx++xx++xX$&$XxxxXx+;:::;::;:::::::::;;:;;:;;;::::::::::::::::::::::::::::::;:::::::::::
+% ;;;;;;;;;;;;;;;;;;:::::::::::::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;:::::;;;;;;;;:::::::::::::::;;;x$&$;:;;+;:;$XxXX$&$+;;+xxXXx;++++;XXx++;;;::::::;;++x++++XxxXXx;::::::::::::::::::;;;;;;:::::::::::::::::::::::::::::::::;:::::::::::
+% ;;+xx++;++++++;;;;::::::::::::::::::::::;;;;;;;;;;;;;;;;;:::::;;;:.;x+::;;:::::::::::::::::;;::+X&Xx+;;;;+xXx+X$$&&x+++;;+;;+++++x+++xXx++;::::::;;;+xxx+xXXXX+::::::::::::::::::::::::::::::::::::::::::::::::::::::::;;;:::::::::;;
+% ;;;++;;;+x;;;;;;;;:::::::::::::::::::;;;::;;;;;;;;;;;;;;;;;::::;;;:X&&X::;;;:;::::::::::.::;;::xX$XxXx;;:;+xxX+$$&&X++++xx+++;+;;;++XX$x++;;::;:::;;+xxxx+x$X+::;;;:::::::::;;;;:::;;;::::::::::::::::::::::::::::;;:::::;;::::::::::
+% ;;;+;;;;++;;;;;;::::::::::::::::::::::::;;;;:::::::;;::::;;;;;:;;;.+$&$::::;:::::::::::::.:;;:+&&$$$&$Xxxxxxxx;X$&&XXx+++x++;;+x++x$&&Xxxxxx++::::::;+xXXX+++:::;:::::::::::::::::;;:::::::::::::::::::::::::::::::::;;;:;;;:::::::::
+% +;;;;;;;;;;;;;:::::::::::::::::::::::::::;;;;;;::::;;:;;;::;;;;:::;:x&&$&&x::::.::::::::::::;;x$$$&$$$XXxxxXX$$$$&$Xx++++xx++;++++X$&&&&$x+XXXx;:::::::;::::::::::::::::::::::::::::;;;:::::::::::::::::::::::::::::;;;;;;;;;::;;;;::
+% ;;+++;;+++;;;:::::::::::::::::::::::::::;;;::;;;;;::::::::;::;;;:::.;$&&$&&+.:::::::::.::::.:;x$&&$X$$x+xxxxxxxX$&$$&x+;;+++;;;++++x&&&$$$XXX$Xx+;::::::;;::::::::::;;:::::::;;::::::::;;;;;;:::::::::::::::::::::::;;;;;;::;;;;;;::;
+% +;;++;;;;;;;;:::::::::::::::::::..:::::::::::::::;;;;;;;::::;;;:::::;xxX&&$::;.::::::::::::::+&&$XX&&&x+;++xXxXx$$XX&Xx++;;;;;;;;xx+$&&&&&&XX&&XXx;;::::::::;;:::::;;::::::::;;::;;;;:::::;;;:::;::::;::::::::::::::::;;;::;;;::::;::
+% ;;;;;;;;;;;;:::::::::::::::::::::::::;::::::::;::::::::::;;:;;;;;;:;:.;$&$$;.::::::::::::.:.;$&&$X;:+X$xxx++X$XxXXxx$Xx;:;;;;;;;;;;;$$&&&$&&$$&$$$X+;++x$x;::::;;::;.:X&$::::;;;;;::;;;;;;;;;;;;;;;;;::::::::::;;:::;;;;;;:::;;;;;:;;
+% :;;;;;;;;;;;:::::::::::::::::::::::::;;;;::::::::::;;;;;;::;;::;;;::;:;$&&xx&x:.::::...:::::;x&&$$x+X$XXx+;;+X&$$$&&$xX+:;++++++;;;xX$&&&&&&&&&&$$$$x++xx++X&$XX++xx$&:.:::;;;::;;;::;;;;;;;;;;;:;;;;:;;;;;:::::::;;::;;;;;;:::::;;;;
+% +++;;;;;;;:::::::::::::::::::...::::::;;;;;::::::::::;;;;:;;::::::;;;:;X&$X$$&&+.:::::::::::::;xX+.:++;;;;;;;x$&&&&&&X$x;;:;;:;;;;;XX$&&&&&&&&&&&&&&&X+;+xxXXXxxx+X&X&X.::::::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;::;::;;:;;;:::::;::::
+% +++;;;;;;;:::::::::::::::::::::::::::::;;;;;;::::::::::::;;;:::::::;;::X&&XX$&&X.::..:::::::::::;;;;;;;;;;;:;;&&&&&&&Xx+++++;;;+;;;+X$&&&&&&&&&&&&&&&&$X+;+;;+x;;&&&XX+:;::::::;:::;;:::::::;;;;;;;;;;;;;;:::;:;;;::;;;:;;;;;::::;;;;
+% ;;;;;;;++;:::::::::::::::::::::::::::::::::;;;;;:::::::;;::;;;;::;;:::::;;x$&&$X:.:..:::::::::::;+;;;;;;;;;+xX$$$&&$$x+++;;;;;;;;;:;X$&&&&&&&&&&&&&&&&$$Xx++;++;x&&X&$+x+;:::::;:::::::::::::::;;;;:;;;;;;;;;;;;;;;;;;;;:::::::::::;;
+% ;;;;;++;;::::::::::::::::::::::..:::...::::::;;;;;;;;::::::;;;:::::::;;;:::+&$$&;.:::::::::::::::;;:::;;+xXXXX++xXXx+++++++;;++++;;;X$&&&&&&&&&&&&&&&&$Xx+;+++;+xx;X$XX++xxx+;:::::::::::::;;;;:::;;;;;;;;::;:::::;;;;:::::::::::::::
+% ;;;;;;++;:::::::::::::::::::::::::::::::..:.:::;;;;:;;:::::;:::::::;::::;:;.;xX$x:..:::::::::::::;;;::;;+xxxxx++++++++;;;;;;++xx;;;;x$&&&&&&&&&&&&&&&&$x+++;;;+$X;+xx$XxxxXXXXXX++;;;::::::::::;;;;:::;;:;;;;;;:::;;;;;;;;:::::::::::
+% ;;;;;;;;;:::::::::::::::::::::::::::::::::::::.:::;;;;;;:;;;;;:::;::::::::;:.+&&$$X;:::.:.:::::;::;;;;;;;;;;+;;;;;;;;;;;;;;;++xX+::;+$&&&&&&&&&&&&&&&$&Xx+;;;:X&&$XXxxxxx++xx+++++xxxxx;;:::::::;;;:::;;::;;;;;;;:::::::::::::.....::
+% ;;;;;;;;::::::::::::::::::::::::::::.::::::::::::::::::::;;;;;;;::;:::::::;::;$$X$$&&&+.:::;::;;;;;::::;;;;;;:;;;;;;;;;:;;;;+xxx+;;;+$&&&&&&&&&&&&&&&$xX$$&&&&&$&&X++++xXxXXxxxxxx++x++x+;;;;;;;;;;::::;;;;;;:;;:::::::::::::::::::.:
+% ;;;;;+;;::::::::::::::::::::.::::..::....::::::::::::::::::;;;:;;;;::::::::;:;++x$&&&&x.;::;;;::;;::::::;;;++;:;+;:::;;;;;;;+xXx+;;;+$&&&&&&&&&&&&&&&$&X&&&&&$X$&$$$$$$$$&$$&$xxxxxxxxxxxxx+;::;;;;;::::;;;;:;;::;:::::::::.::::.::::
+% ;;;;;;;;;:::::::::::::::::::::::::::::::::::::::::.::::::;::;;;;;:;;::::::::::::::x$&&+.:;;+;;:;;;;;:;;:;;;++;;;;;;;;;;;;;;;;+xx+:;x+$&$&&&&&&&&&&&&&&&&&$&$$&&&$$$&&&$$&&&$xX$X$XxxxxxxxxXXXxx+;:::;;::::;;;;::::;;:::::::::::::::::
+% ;;;;++;;::::::::..::::::::::.:::::;:::::::::::::..:::.:;;:::::::::::::::;:;;;;;:::::x+:;;;:+;::::::;;;;;:::;;;;;++;;:;;:;;++;+xx+:;$+$&$XX$&&&&&&&$&&$&&&$&$&&$&&$&&&&&&$XX$$$XXXXXXXXXXXXXXXXXX$X+:::;:::::;:::::::::::::::::::.::::
+% ;;++;;;::::::::::::::::::::::::::::::::.:::.::::::::::::;;:::::::::::;;;:::;;:::::::+;::;+;;;;::::;;;::::;;;::+;:;;:;++xxxx++++++:+&+x&$XxX$&&&&&$$&$&&X&&X&&XxX$X$&$$X+;+xXXXxxxxX$$$$&&&$$X$$$XX$$Xx;::::;;;;;;;;:::::::::::::::::.
+% ;;;+++;::::::::.......:::::::::::;;;;;;:;;::::::::::...::::::::::;:::::;;;:;::::::::;:::xx;:::::;;;++;;;;;;;;;;++++;:;+xX$$$Xxx+;:+&x;&&X+xXXXXXx+x+x&&&&&&&$&&$X$$XXX$$$x+x$$$$&&&&&&&$$$$$$XX$&&$$$$$$+::;;;;;:::::::;;;:::::::::::
+% ++;;;;;:::.::::::::......::::::::;;;:;;;;;;::::::::::::::::.::::::::::::::::::::::::::;xxx;;;::::;;;;;;;;;;;;;;+;++xx++xX$&&$$Xx;;X&X;++xxXxx+++++;:X&&&$&&+x$$XXXXX$$$&&&$$&&&&$&&&&&&&&&&&&&$&&$$&$X$$$$x;;::::::;::::;::::::::::::
+% ;;;++;;:::::::....::.....::::::.::;;::;;;;;;:::::::::::::::....::::::::::::::;;:::::::::::::;;;+;+;;;;:;+;+x++;+++xx++XXX$&&&$x;;x$&+++xxx++++++++;;+&$$&&X+;+Xx$$$Xx$x;$&&&&&&&&&&&&&&&&&&&&$$$&$$$$X$$$$XX+;;;;:::::::::;::::::::::
+% +;;;;;::::::::::::..::::::::::::::::;;;:;;;;::::::::::::::..::::::::.:::::::;:::::::::::::::;;;;++;+;;;;;;x$$$+XX+xxxXX$$$$$&$x;;xX+xxx+++;++;;;;;;;+&&&&$X$&$X$$XX$&&$X+$&&$XX&&&&XX$$&&&&&&&$&&&$X$$&$$$$$$X;::::;;::::::::::::::::
+% ;;;;;;:::..::::...::......:..::..:::::;;::::;;;;::::::::::..:::..:::::::::::;;;:::::::;;;:.::;;;xX$;;x+xxxxX&&+XXXxxxxX$$$$$X+;+xx+++++;++;;;+++;+++x&&&&&&&&&&&&&&&&&&&&&$&&$&&&XxXXXxxX$X$&&$$$$$&&$XX$$XXXX+;:::::;:::::::::::::::
+% +++;;;::::::.:::.:::::::::::::::::::::::;;;;::;;;;;:::::::...::::::::::::::;;:;;;:::;;;:::::::::;X&X+;+X;:++;$&$$X+xXxX$&$$$X++++xx;;+xxXx++;;;;;+++X&&&&&&&&&&&$&&&$&&&&&x&&&$+$xx$$&&&&X$&&XX&&&&&$xxXXX$XxXXx;::;;:::::;::::::::::
+% :++;;::::..:::....:::::::::::....:::::::;;;;::;::;;;;:::::::......:::::::::::;;:::;;:::.:::::::;;:X$X;;xx+;;+;+$XXx$$$$X$XX++;+x+:;xxxXXXx++;;;;;;;;X&$&&$$$X$X$&$$&&&&&&$XX&&$X&&$$&&&&&&$X&&$XXXX+x&XxXX$$$$XXX;::::::::::::;;;::::
+% ;;;;:::.:::::::.:::..::::::..:::::::::::::::;;;::::::;;;:::::::::::::::::::;;:::.:::.::;;;;;;;;:;:;&X;+x++++;$xx&$X$$$Xxxxx++;;++x$$XXXXXx+;;;;;;+;x&&&&&&$&$$&&&&&&&$$&&X$&&&&&&$X$&&&&$&&&&&&$xxxXX$$XXXXX$XxX&$+:::::::::::;;;::::
+% ;;;;;:::::::::....::::::::::::::::::::::::;;:;;;:;;:;;;::::::::::::::::::::::::::::::;;:::::;::::;::;++x&+:+Xx;x&&X$$$$XXx++;+XXxXX+xXXxXXXxXx++;;X&&&&&&&&&&$$$&&$$$&&&$x$$$&&X$X$&&&&&&&&&&xXXX$XxXXxxX$xx$&xx+xX+;::::::::::::;:::
+% ;;;:::::::.:::.....::.:::......::::::::::::::;;::::::;;:::::;;::::::::::::;::.::::::::;;::::;;;;;::;;:;&&$x:xxxX$&&$$$$Xx++;+x++Xx+xx;;++xxxXXx++X&&&&&&&&&&&&&&&&&&&&&&$$&&X$X$X$&&&&&&&&&&&&&XxxxXXXXXxxxXX$xx$XxXx;:::::::::::::::
+% +;;;;::::::::::::::..:....::::::::::::::::;;;;:::;;:::;;;;::::::;;::;;::::::..::::;:::::;:;;:::;::;;;;;:X&&&$xXXX&&$$X+;;xxx++x+xxxx;$&XxX$&&&&&&$$$$&&&&&&&&&&&&&&&$&&X+$&&XX$$$&&&&&$&$$&&&&&&$xxxXXXx$X$&$xxX$$$xxx+:::.::::::::::
+% ;;;::::::..:::...:::..::::::::.::::::::::::::::::;;;;;;;;;;:::::::;;::::.::..::;;;:::;;;;;;;;::::::::;;:x&&&&$&&&&$++xx$$$Xx+;;++X$$$$XX&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$X$&&XX$$&&&&&&$+X&&&&&&$$&&$&&&xX&&&$$$XX$XXXXXX+:::::::::::::
+% ;;;:::::::::::::::::::....::::::;;::::::::::..:::;;;;;;::::;;;;:::::;::::::::;;;:::;;::::::::::;::::;;;:x&&&&&&&$xxxX$XXxx$x++XxX$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$&&&&&X&&&X$&&&XX&&&$$X$&&&&&$$$&&&&&$X&&$$$$$$XxXXxxXX+::::::::::::
+% ;;;:::....::.::...::....:...::::::::::::::.......::....:::;::::::::;;:::::;;;;:::;:::::;;;:::;;::::::::::+&&&$x;;++x++x$X;;+xXXxXX$$$X$$$&&&&$$&&&&&&&&&&&&&&&&&&&&&&&Xx&&&xX&&$&&&&$&&&&$&&&&&$&&&&&&xx&&&&$$$$$x$$Xxxxx+:::::::::::
+% ;;::::::::.::::::::::.::::::.::::;;;;::::::.::::::::.:::::::;;::::::::::;::.::;;:::::::;;::::::::;;::::::;;;;;::;;;++$x+$Xx+x$XxXX$$X$&&&&&&&&&&&&&&&&$&&&&&&&&&&&&&&&&xX&$xX$$X$&&&&&&&&X$&$$$$&&&&&&&&&&&$$$$$&$$$XxXXxx;.:::::::::
+% ;;;:::::.:..:::...........::::::::;;;;;:::::..:..:::..::::::::::::::::::;::;::....:;;;;;:..::::::;;;;:::;;;;;;;;;;;;::;+xX$Xx+x&&&&&&&&&&$&&&&&&&$&&$$&&&&&&&&&&&&&&&&$&&&&&&$X$&&$&&&&$XxX$$XX$&&&&&&&&&&&&&$$$&$$$XXxxxx;;:::::::::
+% ;;::::::::::.::.::::::..:::::::::..::;;;;;;;::..::..:::::::.:::::::::;;:::::.:::::.:::::.::::::::::;;;::::::;:;:;;::;$&&xxXx++$&&&&&&&&&&&&&&&&$&&&&&$$&&&&&&&&&&&&&&&$&&&&&&$$&&x&&&&&&&;+XXxX$&&&&&&&&&&&&$$$$$XXXxX$XxXX+:..:::.::
+% ;;;::::::.:::::::::..:.::::::::::::::.:::::::::.::......::::::::::::::::::::.::....:::::..:::::::::;;::::;;;;;;;;;;+$x+X$+;++xxX$&&$&&&&&&&&&&&&&&&&$&&&&&&&&&&&&&&&&&&&&$$&&&&&$$&&&&&&&x+XXX$&&&&&&&&&&&&$$X$$$$$$XXxxx+xX+;:::::::
+% ;;::.::::::::::::::::::..::::::..:::::::::::;;;;::::::::...::::::::::...:::...:::::::::.::::::;;;::::::.:;;;:;;::;::+&&x;:;;::;+++x$X$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$X&&&&&&&&x$XXX$&&&&&&&&&&&&&$$&&$X$$X$$xxx+x++:::::::
+% ;;;:.::::..::::::::..:...:...:::::::::::::::;;;;::::...::..::::::::::::::::..::::::.::::.::;;;:::::;::::;::;;:::::;;:::;;;;;;;;;;++;;;+X&&&&&&&&&$$$$$$$$$$$&&&&&&&&&&&&&&&&&&XX&&&&&&&&&X&XXx&&&&&$&&&&&&&&&$&&&$&$$&$XXxX++;:::::::
+% ;:::.:::::::::::..::..::::::::::::::::::::::;;;;;::..:::::::::::::::..::::..........::::::;;::::::::::;;:::::;;:::::::::;;;;;:;;;;++;+;;;;+$&&&&&$XX$$$$$XXXXX$$$$$&&&&&&&&&&Xx$&&&&&&&&XX$$XX&$$$&&&$&&&$$$&$&$$$&$$$$$XXXXxx+;:::::
+% ::::::........:.................::...::::::;;;:::::::::::::::::;;:;:::::.::...:::.::.::::::::.::::::::::::::::;::;;;;;;::::;+Xx+;++;;+++xxx+xX&&&&&&$$XXXX$xxx$$xxX$$&&&&&&&X$&&&&&&&$$&$X$$X&&$X&&&$$&$&$$X$&&&$$&$$$$$$$Xxxxx+:::::
+% ::::::..........::.......::.....::..:::::::;;;;;;:;::.::::::::::::::;;:::::::....::.::::;;::...:::::::::;:::;;;;:;;;:;;;;;;:::+&$++xx++;+xxx+xxX&&&&&&&&&XxxxXXXXXxx+$$$$$$XX&&X&$&&$X&&&$$xX&&X$&&&&&&&&$XXX$&&&$$$&$$$$XX$xxxx;::::
+% :::;:..........:.........::.....:::...:::::;;::::::::::.::::::;;;:::::::::::::::::::.:::;;::...::::;;:::::;;;;;::::;;;;;;;::;;;:::x&&$$&&X;;;+xxX&&&&&&&&&&&XxxxxXXxx$&x+x$X&&&&$&&&&&&&$XXx$&$X$&&&&&&&&Xx$&$$&&$$$$X$&&$xX$Xxx+;:::
+% :::;:...::.......::...:..::::...:::..::::::;;;;;;;:::::::::;:::::;;::::::::::::::::.::::;;;::...:;;::;;;::::::;;;;;;;;;:;:::::::;;;:;$&&&&&&x;:;;+X&&&&&&&&&&&&XXxxx+X&xxxxXX&&&X&&$&&&&X$xX&&XX&&&&&&&&$X$&$&&&$$$$$$&&&$$$XXxxx+;::
+% ;;:;:::::..::::::::......::...::::.....::::;;;:;;;;;;;:::::::;;::;::::::::.:::::::::::::;;:::::::;::::::::;::::::;;;;:::::::::;;;:;;;::;$&&&&&&$X+;+x$&&&&$&&&&&Xx+;+xx++;;+xXX$&&&&&&&&&&xX&$X$&&&&&&$XX$$$$$&&$$XX$$&&&&$XXXXxxx+;:
+% ;;;;:::::......:::...:....:::.........:::::::;;;;;;;;:;;:::::::::;:::::::::::::::::::::::::::.:;:::;;;;::::::::;;;;;;:;;::::;;;:;;;;:;;;::;xxxX&&&&$++X&&&&&$$$$$&$++Xx;xx;;+++$&&&&&&&$&&+$&$$&&&&&&&&XX$$$&$&&&$$$$&&&&&$$XXXxxX++;
+% :::::::.:::::.............:::.....:::::::::;;;;;;;;+;;;;;:;;;;;:::.:::::::::::::::::.::;;;:..:;::.::::::::::::::;;;;;;;;::;;;;;;;;;:;:;;;+::;++++xX&&xxxx&&&&&&&&X$&$x++;;+++++xxX$$&&&&&&$&&XX$$&&&&&XXX$$$&&&&&$$&&&$$&&$$$XXxxxxx+
+% ;:;;::::::...:::....::.:::.:::::..::.:::::::;;;;;;;;;;;;;;;;;;;;;;;;::::::::::::::::::::::::::.:::::::::::::::;;;;;;;;;;;;;:::::::;;;;;;::x&$xxxxxxxxxxxxXxX&&&$$$&$&&$X+;;;;++;;+X$$$$&&&&&$+xX$&&&XxXXX$$$&&&&$$$&&$$$$&&$$$XX$Xxx+
+% ::;;::.::::..:................::..:.::::::::;;;;;;;;;;+;;;;;;;;;;;+;;::::::::::::::::::::::.:::::::::.::::::::::::;;;;;::;;;;;;;;;;;;;::x&&&&&&$$XxX$$X+++Xxx&&&$$XX&&&&&&$x;::;+;+X$&&$$$&&X+xX&&$&$XXX$&&&&&&$$$$$&$$$&&$X$$$$$XXx+
+% :::::..::.....:::.:::::::::::::::.::::::::::;+;;;;;;;;;;;;;;;;;;;;;;:::::::;;:::::::::::.:::...:::::::.:::::::::::::::::::;;;:::;;:;::;&&&&&&&&&&&&&&&&&&$x+xxX&&$X+xxX&&$$X++:+;;;+xX$&&$&&X+xX$X$$XXXXX$&&$$&$$$$$$$$$&&$$$X$$$Xxxx
+% ;;;;:.::::::::...:::::..:...:.::::::::.:::..:;;;++;;;;;;;;;;;;;;::::;:::;;:::.::::::::::::::::::::::.::...::::::::::::::;;;;::::;;:;:+&&&&&&&&&&&$&&$&&&&&&$X++X&&&&++++X&&$X;;++++++xX$$&&&XxxxX$$$X$XX$$&$$$$$$$&&&&&&&&$$$$XXXXX++
+% :;;;::::::..:::.:::..:.::.:::..::::::::::::::;;;;;;+;;;+;;;;;;;;;;;;:::;;;;;:;;::::::::::::::::::::::::...:::::::::::::::::::::::::;x&&&&&&&&&&&&&$&&&&$$$$&&&$x+xx&&$+++x&$+;:++;+++xX&&&&$$XxxX$$$XXXX$$$$XXXXX$$$$$&&&&&$$$$$XXX++
+% ;;;;::::...::.....:::::::.::.::::::::..::::::::++;;;;;;;;;;;;;;::;;;;:;;;;;;:;;:::;:::::::::::::::::::::::::::::::::::::;:::::::::;X&&&&&&&$&&&&&$$$$&&&&$&&&&$&$xx+&&X+;+X$x;:+++++xXX$&&&&$XxxX$$$$XX$$$$$$$$$&&&$$$$$$$$X$$$$$$XXX
+% ;;:;;::::..:::.::.....:..::.::..:::::::::::::.:;++;++;;;;;;;;;;;;;;::;;;;;;;;;;::;;;:::::::::::;:::::::...::::::::::::::::::::::::+$$$$$&&&&&$X$&&&&&&&$&&&&&&$$$$Xxx$$X+;x$X+:;++++xXX$&&$$&&XxX$$XXXX$$$$$$&$$$$$XX$XX$$$XXX$$XX$XX
+% ;+;;;;;;::::::::::.::.::::..::.::::::::::::::.::;;;;;;;;;;;;;;;;;;::::;;;;;;;;;;;;;;;;;;::;;;;;;;;;;;;;::::::::::::::::::::::::::x&&XXxxX$$&&&&X$&&&&&&&&&&&&&&$&&$XX$&$x;;xXx:++++++xXX$&$$$$XXXXXXXX$$$$$$$$$$$$$$$$$$$$$$XXX$$X$$$
+% ;;;;;;;;;;;:::::::::::....:::..::::::::::..::::::;;;;++;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;::;;;;:;;;;;:;+;;;;;;;;::::::::::::::::.::.;++x$$$XxxxX$$$&XX$&&&&&&&$&&&&&&&&$$$$$X+;+Xx::+++x++X$$$$$$$$XXX$$Xx$$$$$$$$$$$$$$$$$$$$X$$XX$$$$XX
+% +;;;;;;;;:;;::.:::::::::::::::::::::::::::::.::::;;;;;+;;;;;;;;;;:::;;;;;;;;;;;;;;;;;;:;:;;;;+;;+&&x+$X++;;;;;;;;::::::::::::.::;;++;+++xXXx;+x$&&$$$$&&&&&&&&&&&&$$$&&$$X+;xx::xxxx++xX$$$$$$$$xXXXXX$$$XXXX$$$$$$$$$$$$$XXX$$$$$$XX
+% ::;;;;;;;;;;:::::::::.:::::::::::::::::::::::::::;;;;;;;;;;+;;;::;:;;;;;;;;;::;;;::;:;:;++X$$$XXXX$XXXx+xxx+++;;:::::::;:::::++;x$Xx+;;++;;+++;;+$&&&&$&&&&&&&&&&&&$$$$$$Xx++x;:;xx+++x+X$&$XX$$X$$XxX$$$XX$$$XX$$$$$$$XXXXX$$$XXXXXX
+% ::::::::::::::::.:::::::::::::::::::::::::::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;::;;;:;;;;;xX$XX$$X$$$&&$XxxxxxX$&&&&&&&&&X+;:;;+;;X$$&&&&x;;+++++;;;;x$&&&&&&&&&&&&$&&&$$$$$$X;;+;;:;+xx+xxX$$&X$$xx$$XxX$$XXXXXX$$XX$XXXxXXXXX$XXXX$XXX
+% ;::;;;;;;;:;;::::::::.:::::::::::::::::::::::::.::;;;;;;;;;;;:::::;;;;;;;;;;;;;;;;+++X$xX&&$$$&&$$&$XxX$&&&&&&XxxXxXXXX$$&&&&&&$Xx;;;xXx+;:;;++;;;;+X&&&&$$&&$$&&&$$&&$$$$x;;;::;::++;++xx$&&$$xx$X+xX$$XXXXX$XXXXxxxXXXXXXXXXxXX$XX$
+% ;;;;;:;:;:::;::.::::::::::::::::::::::::::::.:::::;;;;;;;;;;;;;;;:;;;;;;;:;;;;;;+x$XXx+X&x+$&&&&$XXX&&&&X++xxx+++++++xxxxxx++++Xxxxxx+;;++;+::;:;++;+xxxXXX$$+x$$&&$$$$XXX+;+;;;;;;;++++x$$&$X$$x$$x$$$$$XXX$XXxxxxXXXXXXXXXXXX$$$XXX
+% ::::::::::::;:::::::::.::::::::::::::::::::..::::::;;;;;;;;;;;;;;;;;;;;;;:;;;+xX$XxX$$X&&$&&$x+x$&&&$x+++xXX$$$$&&&$$$$$&&&&&&$$Xx+xXXXXx++&$&&;:;++++++xXX$$$xx$$$$X$$XXXXx+++;;;;;;++xxx$&$$&XX$$xX$XX$$XXXXXxxxxxxxXXXXXXXXXXXXXXX
+% :;;::::::::::::::::::::::::::::::::::::::::::::::::;;;;;;;;;;;;:;;;;::;;::;+xXXXXXXx$&&$X++xX&&&X+++XXx;+;;x&&&&$$&&&&&$&&&&&&&&&&&&&&&&&&Xx$$XX;:+++;+;;;xXXXXxxxX$XXX$$XX++++;;:::;+++++xXX$$$$&$x$XX$$$XXXxXXXXXXXXXXXXXxxXXXXXXXX
+% ::::;:::::::::::::::::::::::::::::::::::::::::::::::;;;;;;;;;;;;;;:;;;;:;xXXx+++xxXxXXX&&$$$$X+++xXX$$xx$&&&&&&&$XX$$XX$$$$&&&&&&&&&&&&&&&$$&&$$;:++++xx+;xXxXXXXxx$&$X$$$$+;;;;:::::+++++xXX$$$$$XXXXX$$XXXXxX$$XXXXXXxXXXXXXXXXX$XX
+% :::;;::::::::::::::::::::::::::::::::::::::::::::::::;;;;;;:::::::;;;:;+Xx++x+xXx+xXX&&&&&&&&&&&&$X+xX$$XXXXx++xXXXXXXXXXX$$&&&&&&&&$$$$&&&&$$&&$:;;+++xXx+xxxXXXXxxxXxxxXX+:.:::::::;;++xX$$$$$&$XXXxX$$$$XXXXXXxxXXXxxXXxxxxXX$$$XX
+% ::::;;;:;;::::::..::::::.:::::::::::::::::::::::::::::;;;;;:::::;;;;;;++xxx++;;;x$$XxX$$&&&&&&&&&&&&&&&&$X+++xXXX$$$$$$$$$$$$&&&&&&&$$$$$$&&$$&&&&x:+++xXXX$$+;+XXXX+XXXXx;:::.:::.:;++;++xxxxX$&$X$XXX$$$$XXXXxxxXXXxxxxXXxxxXX$$$XX
+% ::::::::::::::::::::..::::::::::::::::::::::::::::::::;;;;:::::;;;;;+xX+;+++++xx$&&&$xxXXX&&&&&&&&&&&&&&&&&&&$$$$$$$$$$$$$$$$&&&&&&$$$$$$$$$$&&&$Xx;:;;:xxxX&$X+xXX$XxXX+:::::::::::;+++;;++;;xX$$$$XxX$$$XXxxxXXXXxxxxxxxxxXXXX$$XXX
+% :::::::::::::::.::::::::::::::::::::::::.:....::::::::::;;::;;;:;;;;;;;;xx++;x$$xX&&$&&$$$$$$&&&&&&&&&&&&&&&&&&$$$X$$$&&&&&&&&&&&&&$$$$&$$$$$&&&$$$x+X$X;xxxX$$$$$X$&$x+;:::::::::::;+++;;;+;+xX$&&$XX$$$XXxxxXXXxxxxxxxxxx+xXXX$$XXX
+% :::::::::::::::.::::::::::::::::::.::::::::::::::::::::::;;::;;;::;+;;;+xX$$XxxX$$$X$$$&&&$$$&&&&&&&&&&&&&&&&&&&&$$$$$$$$$$&&&&&&&&&&$$&$$$$&&&&$$&&$$&&+;+xX$$$$&XX&X+;:::::::::::::;;+++++;;+xX$$$XX$$XXxxX$$XxxxxxxxxxxxxxXXXX$$$$
+% :::::::::..:::::::::::::::::::::::::::::::.::::::::.:::::;;::;;:;++;+X$$$$$$$$$XX$&&&&&&$X$&&&&&&&&&&&&&&&&&&&&&&&&&$XXXX$$$$&&&&&&&&$&$$$&$$&&&&&&$$$&&&;;+X$$$XXx++:;;::::....:::::;;;;;;;;;+xXXXXX$&$$XxX$$Xxxxxx+xxxxxxxxX$$$$$XX
+% :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::;;:;+XX$$$&$$&$$$$$$Xx;;;;;++&&&&$$&&&&&&&&&&&&&&&&&&&&&&&$$XX$$$X$$&&$$$&$$$$&&&&$$$$$&&&$&&&x:+XXXx;;::;;:..::::::::::::;;;;:;;;;++xxxX$$XXXXX$$$XxXxxx++++xxXXX$$XXXXxx
+% :::::::::..:::::::::::::::::::::::::::::::::::::::::::::;++;;x&&&&XXXXxxXXXXxx+++++++++;;;+X&&&&$$&&&&&&&&&&&&&&&&&&&&&&$$$$$$$&&$$$$$$$$&&&&$xX$$&$&$&&&&+;;+xx;;+x;:.:::....:::::::::;;:;;;;+xxxx$$$XXxXXX$XXXXx++++++xxxX$$XxxxxXX
+% ::::::::::::::::::::::.:::::.:::::::::;:::::::::::::;;++;;;+X&&$XXXXxx+;;;;;++;;;+;;;+++;;;;+xX&&&&$$$&&&&&&&&&&&&&&&&&&&&&$$&&&&&&&&$&&&&&&$XX$$$$$XXx$$&$++XXx;;x+::..::::::::::::::::::;;;+++xxXXXxxxXXXXXXXXXx+++++xxxXX$XxxXX$XX
+% ::::::::::::::::::::::::::::::::::::::::;::;;;+;;++xx++xxxX$Xxxxxx+++;;;;++++++;;;;;;;+;+++;;;;+X&&&&&&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$X$&$&&$XXXX$$&$X+xX++++:..:....::::::::::::;;;;;;+++xXXxxxX$$XXXXXXxxx+++xxxxX$XxxxXXXXXX
+% ::::::::::::::::::::::::::::::::::::::::::x+:+xx+xXXX$$XXXxx+;;;++;++;++++++++xx++xxXx+;+;++;+;;;+$&&&&&&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$&X$&&&&&&$$$&$$X$X+++;::::::::...:::::::::::;+;;;;++++xxxX$$$XXX$XXXxx+++xxxxX$XXxXX$$$$XX
+% ::::::::::::::::.::::::::::::::::::::::;;;&&;:;++++xxxx;;+;;;;++;;xxXxxxxx++;;x$$$&&&&&&XxxxxxXx+;;x&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$XXx$&$$&&&$XX$$X$X$$+::::::::::..:::::::::.::;;;;;;++xxxxX$&&$XXXXXxxxx++xx+x$XxXxxX$$$XxxX
+% ::::::::.:::.::::::::::::::::::::::::::;x&&&&+;;+++x+++++++++++xXXXXXxxxxx+;+;+x$&&&&&&&XXx+xX$&$X;x&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$&XX&&&&&&&$XxXX$&$+;::::.....::::::::::::::;;;;;;++xxX$&&XXXXXXXxxx+++++X$XxXX$XxxXxxXxx
+% :::::::::::::::.::::::::::::::::::;+x+x$&&&&&&&x+;xxxxX$$$&XXXXXxxXxX$$$Xxx+;+;;+$&&&&&&&Xx+++xXX$X&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$&&&&&&&&&&&$XX$$$&&+::::::::..:::::::::::::::;+;;+;;+X$$$$&&$$XXxxx+++++xX$$$XxxxxXXXX$$$
+% ::::::::::::::::::.::::::.:::.::;;;+++xXX&&&&&&&&x+X$XxX$$&&&$xxX$X$&&&&&&&&$&X+;+xX$&&&&&&$XxxXXX$&$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$&&&$&&&&&&&$xXXX$$$+:::::.......:::::::::::::;+xXx++xXX$$$$XXXxxxx+++xXXXXxxxxxXxxXXXX$$X
+% :::::::;:::::::::::::::..::::x&&$x++xxxX&&&&&&&&&$&&&$$&&&$&&&&$XX&&&&&&$&&$$&&&$$$$$&$$&&&&&&$XxxxX$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$&&&&$$&&&&&$$XxXXX$Xx;::..:::::::::::::::::::::.:X&&XxX&&&XXXXXXxxxxxxXXXXXXx++;;;;;;+xxxX$
+% :::::::;::::::::::::::;:;::;$&&&XXXxX$XXX$$$&$$$X+X$&&&&&&&&&&&&&&&&&&&&$&&&&$X$&&&&&&&&&&$&&&&&$xXxX$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$&&&&$$XXxXXXX+:::..::...::.....:::::::::.:+X&&$$Xx$XxxxxxxxxxxXXXxx++;;+xXXxxXxxx+XX
+% ::::::::::::::::::::::;.::+&&&&&$$$$$$$&&$&&&&&&&&&$$$&&&&$&&&&&&&&&&&&&$$&&&&$$$$$&&&&&&&&&$$&&&&XxxX$$&&&&&&&&&&&&&&&&&&&&&&&&&$$&&&&&&$$&$$&$$&&&&$XXXXXX$X;:.;::.::.:::::::::::::::::::::+X$$$$XxxxxXXXx++++;;+xxxxxxxxx+xXXXxxxx
+% :::::::::::::::::::::;::;+$&&$&&&&&$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$&&&$$&&&&&&&&&&&&$&&&&&XxxX$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$&&&$X&&&&$$XXXxX$$+::::::::::::::::..:.:::::::::::::;+xxxxx+x+++;;;;;+xxxX$XXXXXxxxxXXXxxx
+% :::;;;:;:::::::::::;;+XX$$&&&X$&&&&&&&&&&&&&&&&&&&&&&&&&$&&&&&&&&&&&&&&&&&$$$$&&&&&&&&&&&&&&&&&&&&&&&$X$X$&&&&&&&&&&&&&&&&&&&&&&&&$$&$$$$$$$$&XX&&&&$$XXxxX$X;:;:::::::::::::::...::.:::::::::::;;;;;;;;:;;;;;;;;++++++xxxxxxx+++++xx
+% ;::::::::::::::;+xxX&&X+xxX$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$&&$$&&&&&&&&&&&&&&&&$$&&&&&&$$&&&&&&&&&&&&&&&&&&&&&&$$$$$$$$$$$X$$$&&&&$XXxxXXX+:::::::::::::::::..:.:..::::::::::::;;;;:;;;;;;;:;;;;;+++xxxXXXXXX$$$XXX
+% x$$$$X$XxxXXX$&&&&$&&X&&&$x+x&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$&&&&&$$$&&&&&&&&&&&&&&&&&&&&&&$$$$$$&$XXX$&$&&&&XXXxxXXx+;;;::::::::::::::::...:::.:::::::::;;;;;;;;;;;::;;;:::;+xxx++++xxxxXX$XX
+% &&$XXxx$$$$&&&&&$&&&&&$&$$$$$$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$$$X&&X$X$&&&&&$$XXXxxxxx+;:::::::::::::::::::::....::::::::::;;;;;;;;;::;;;;+xXX$$X$$$XXXxxxxxXXX
+% &&&$&$&&$XX$$&&&&&&&&$X&&&&&&&&&&&&&&&&$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$XXX&&&&$$$X$&&&&$XXXXxxxxxx+;::::::::::::::::::::...::::::::::::::::::;;;;;;;+;;+X$XX$&&$$$$$$$$$X$$
+% &&&&&&&$$$$$xx$&&&&&&&&&$$$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$XX$&&&$X$$XX$&&$$XXXXxxx++x++;:::::::::::::::::::::....:::::::::::::::::::::::;;++xxX$$$XXXXXXx+xxxXX
+% &$&&&&&&&&$$&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$XX&$$$XXXXXX&&$$$XXXXxxxxx+++;::::::::::::::::::::::...:..::..::::::::.::;;;;;;:;;;+xxX$XxxxxXXxxxx++
+% &&&&&&$&&&&&&&&&&&&&&&&&&&&&$&&&&&&&&&&$&&&&&$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$$$$$$XXXXXXX$$XXXxxXXx+xxxxx+;:::::::::::::::::::::::.::..::..:::::::::::;;;;+;;+;:x$$XXXXXxXX$Xxxx++
+% &&X$&&&&&&&&&&&&&&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$XXXX$X$XXXXXXXXXXxxXXx+xxx++;::::::::::::::::::::::::::::..::::::::::::::;;xx;;;;+++;;;+X$$$XXXXXx+++
+% &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$&&&&&&&&&&$XX$$$$$$XxXX$$XXXxxxxxXx++xxxx+;:::::::::::::::::::::::::.:..:::....::::::::;;;++;;;;;++xx+;+X$$$$$$XxxX
+% &&&$&&&&&&&&&$$$&&&$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$&&&&&&&&&&&&XX$$X$$$XxxX$$XXXXxxxxXXx++xxx+:::::::::::::::::::::::::::::...::::::::::::::;;+x$XXx+;;;++++++++xX$$$$XX
+% $$&&&&&&&&&&&&&&&&&$$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$$&&&&&&&&&&$$&$XXXX$XX$$$XX$XxxXxxxxxxxXx+:::::::::::::::::::::::::::::.::::::::::::::::;;;;:+++xX$Xx++;;;++;;;x$$$$X
+% X$$$$&&&&&&&&&&&&&&&$X$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X$$XX$$X$XX$$XX$XXXXxxxXXxxxx+:;:::::::::::::::::::::.:::::::::::..::::::.::::;;;;:;;+x$$$$$$$XXX$XXXXXXXx
+% &&&&&&$$$$&&&&&&&&&&$$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$$$$$$$xX$$XxxXXxxxXXXXXXx+:.:::::::::::::::::::::::::::::::::::::::::....::;;;;;;;;;xX$XxxXX$$$$$XXX$$X
+% &&&&&&&&&&$$&&&&&&&&&&&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$&&$&&&&&&&&&&&&&&$&&&&&&&$X$$$XXX$$$$XxXXXXxxxXXXX+;:::::;:::::::::::::::::::::::::::.::..::::::..::::::::;;;;::+X$$$X++xX$$$$$XXX
+% &&&&&&&&&&&&&&&&&&&&&&&$$&&&&&$XX&&&&X$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$&&$$$&&&&&&&&&&&&&&&&&&$$$XXX$$Xxx$$X$$XXXXXxxxxxXx+::::.::;::::::::::::::::::::::::::::::::::.:::::::::;+++;;+;;;:;X$$$Xx;+++xXXX++
+% &&&&&&&&&&&$&&&&&&&&&&&&&&&$XXXXX$$$&$$&&$$&$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$&&&&&$XXX$&&&&&&&&&&&&&&&&&&&&$$&&XXX$X$XX$XxX$$X$XXXxxxxxx;:.:::::::::::::::::::::::::::::::::.::.::::::::::::;+xxxx+xxxX$X+X$+;X&$XXx+xXXx+
+% &&&&&&&&&&&&$X$&&&&&&&&&$$$XX$$$$$XXXXX$&$$$$&&$&$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$$$&&&&&&&&&&&&&&&&&&&&&&$$&&&&&$X$$XXX$$$xXX$$$XXxxXXxxx;..:::::::::::::::::::::::::::::::::::::.::::::..:::++;;+xXxxxxxX$$$$$$+;+xXXXXx+xx
+% &&&&&&&&&&&&&&$XX$&&&&&&&&&$XXXX$X$$$XX$&&$$&$&&&&$$&&&&$$&&&&&&&&&&&&&&&&$$$$$$$&&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$$$$$X$$X$xXX$$$$XXXXXxxXx;::..:.:::::::::::::::;:::::::.:::::::::::::::.:;+xx;+++;:;;;+xxxXXXX$XXx+;;+;::;::
+% &&&&&&&&&&&&&&&&&&&&$&&&&&&&&$&$XxX$XXXXXXXX$$&&$$&&&&&&&&$$$&&&$$&&&&&$XXX$&$$$$$&&&&&&&&$&&&&&&&&&&&&&&&&&&&&&&&&&&$$&&$XX$$$$$$XXXX$XxXXXXXxxXX+:::::.::::::::::::::::::::::::::::::.:::::::+x+;++;xxX$$X$$&X;+xxXXXXXX$$$$XXX+:;;
+% +xxX$&&&&&&&&$$&&&&&&&&&&&&&&&&&&&$XxX$$XXXXXXX$&$$$$$$&&$XXXXXXXXX$$$&&&&$$$$&&&&&&$&&$&&$X$X$&&&&&&&&&&&&&&&&$$&&&$&&$$$X$&$X$$$$$$X$xxXXXXXXxXX+;..::::+;;;::::::::::::::;::;;++++++++;;;;;;+++xxxxxxxxx++;x&&x+;;++X$XXxx$&XXXx+;
+% x+;++;x&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$XXXxXXXXXXXXX$&&&$&&&&&&&&&&&&&&&&&$$$$$$$$X$$&&$X$XxX&&$&&$$&&&&&&&$$$&&&&$&&&&&XX$$$$$$$$$X$&XXXXXXXXX+xxxXXx:.::::;:::::::::::::::::+++xxxx++++x+++;;+xXx+++xX&&Xxx++x+;X&&&&x++xXXX&XX&XXXXx
+% &&&&&&&&&&&&&&&&&&&&&&&&$&&&&&&&&&&&&&&$XxxxxXXXXXXX$$$&&&&&&&&&&&&&&&&&&&$$XXXXX$$$$XXXXX$$$$$$$X$$&&&&&&&&&&&&&&&XX$X$&$$&$$$$$X$$XXXXX$XX+;xxxXXX;::::::::::::::::::::::.+$XX+++++;;+;;;;;+xX$XxXXxXxxXXxXxx++++xx$$xxXxX$&xX$xXX+
+% &$&&&&&&&&&&&&&&&&&&&&&&&&&$$&&&&&&&&&&&&&&&XXxxXXXXXXXXX$&$$$$&&&&&&&&$$$$$$XXXXX$$XXxxxxxxxXXxxXX$$XX$&$$$$&&&&$$$$$$&$$$$$$$$$xxXXXXXXXXx;;+xX$$X+::::::::::::::::::::::..;XXX+++;;;;;:;;:+XX$XXXXx+xxXXXXXXXXxx++xXX$&$xX&$X$x+$+
